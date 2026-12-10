@@ -72,20 +72,26 @@ $env:AGENTS_ROOT = "$PWD\.agents-catalog"
 ```powershell
 # Для Codex и Gemini CLI. Для локального Claude Code укажите .claude/skills.
 $skillsRoot = Join-Path ([Environment]::GetFolderPath('UserProfile')) '.agents/skills'
-$names = 'connect-agent-instructions', 'agent-handoff'
-$required = 'connect-agent-instructions/SKILL.md', 'agent-handoff/SKILL.md', 'agent-handoff/assets/handoff.md'
-foreach ($file in $required) {
-    if (!(Test-Path -LiteralPath ".agents/skills/$file" -PathType Leaf)) {
-        throw "В выбранной версии отсутствует $file"
+$names = 'connect-agent-instructions', 'agent-handoff'  # Для установки одного оставьте его имя.
+$required = @{
+    'connect-agent-instructions' = @('SKILL.md')
+    'agent-handoff' = @('SKILL.md', 'assets/handoff.md')
+}
+foreach ($name in $names) {
+    if (!$required.ContainsKey($name)) { throw "Неизвестное имя навыка: $name" }
+    foreach ($file in $required[$name]) {
+        if (!(Test-Path -LiteralPath ".agents/skills/$name/$file" -PathType Leaf)) {
+            throw "В выбранной версии отсутствует $name/$file"
+        }
     }
 }
 New-Item -ItemType Directory -Force -Path $skillsRoot -ErrorAction Stop | Out-Null
 foreach ($name in $names) {
     $destination = Join-Path $skillsRoot $name
     if (Test-Path -LiteralPath $destination) {
-        foreach ($file in ($required -like "$name/*")) {
-            $old = (Get-FileHash -LiteralPath (Join-Path $skillsRoot $file) -ErrorAction Stop).Hash
-            if ($old -ne (Get-FileHash -LiteralPath ".agents/skills/$file").Hash) {
+        foreach ($file in $required[$name]) {
+            $old = (Get-FileHash -LiteralPath (Join-Path $destination $file) -ErrorAction Stop).Hash
+            if ($old -ne (Get-FileHash -LiteralPath ".agents/skills/$name/$file").Hash) {
                 throw "Проверьте локальные изменения в $destination перед обновлением."
             }
         }
