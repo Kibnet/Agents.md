@@ -18,6 +18,8 @@
 
 Замените путь на свой. Шаблоны: [consumer pointer](instructions/onboarding/AGENTS.consumer.template.md), [local override](instructions/onboarding/AGENTS.override.template.md); подробности — в [quick-start](instructions/onboarding/quick-start.md).
 
+Для обычного ChatGPT можно приложить материалы выбранной версии к чату. Для клиентов с поддержкой Agent Skills каталог содержит два опциональных навыка. `connect-agent-instructions` проверяет подключение, `agent-handoff` помогает передать задачу и вернуть результат. Способы установки из клона и ZIP, проверка из второго проекта и пример для пустого чата приведены в [Quick Start](instructions/onboarding/quick-start.md).
+
 ## Состав
 
 | Каталог | Назначение |
