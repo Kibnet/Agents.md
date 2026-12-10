@@ -73,17 +73,27 @@ $env:AGENTS_ROOT = "$PWD\.agents-catalog"
 # Для Codex и Gemini CLI. Для локального Claude Code укажите .claude/skills.
 $skillsRoot = Join-Path ([Environment]::GetFolderPath('UserProfile')) '.agents/skills'
 $names = 'connect-agent-instructions', 'agent-handoff'
-foreach ($name in $names) {
-    if (!(Test-Path -LiteralPath ".agents/skills/$name/SKILL.md" -PathType Leaf)) {
-        throw "Проверьте корень и версию каталога: $name"
-    }
-    if (Test-Path -LiteralPath (Join-Path $skillsRoot $name)) {
-        throw "Навык $name уже установлен. Сверьте версию и сохраните локальные изменения перед обновлением."
+$required = 'connect-agent-instructions/SKILL.md', 'agent-handoff/SKILL.md', 'agent-handoff/assets/handoff.md'
+foreach ($file in $required) {
+    if (!(Test-Path -LiteralPath ".agents/skills/$file" -PathType Leaf)) {
+        throw "В выбранной версии отсутствует $file"
     }
 }
-New-Item -ItemType Directory -Force -Path $skillsRoot | Out-Null
+New-Item -ItemType Directory -Force -Path $skillsRoot -ErrorAction Stop | Out-Null
 foreach ($name in $names) {
-    Copy-Item -LiteralPath ".agents/skills/$name" -Destination $skillsRoot -Recurse
+    $destination = Join-Path $skillsRoot $name
+    if (Test-Path -LiteralPath $destination) {
+        foreach ($file in ($required -like "$name/*")) {
+            $old = (Get-FileHash -LiteralPath (Join-Path $skillsRoot $file) -ErrorAction Stop).Hash
+            if ($old -ne (Get-FileHash -LiteralPath ".agents/skills/$file").Hash) {
+                throw "Проверьте локальные изменения в $destination перед обновлением."
+            }
+        }
+        continue
+    }
+    $stage = Join-Path (Split-Path -Parent $skillsRoot) ("install-" + [guid]::NewGuid())
+    Copy-Item -LiteralPath ".agents/skills/$name" -Destination $stage -Recurse -ErrorAction Stop
+    [IO.Directory]::Move($stage, $destination)
 }
 ```
 
