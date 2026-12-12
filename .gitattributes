@@ -1,5 +1,21 @@
 # Только инструкции и нормативные форматы входят в стандартный Git archive.
 /* export-ignore
+/.agents -export-ignore
+/.agents/* export-ignore
+/.agents/skills -export-ignore
+/.agents/skills/* export-ignore
+/.agents/skills/coordinate-work -export-ignore
+/.agents/skills/coordinate-work/* export-ignore
+/.agents/skills/coordinate-work/SKILL.md -export-ignore text eol=lf
+/.agents/skills/connect-agent-instructions -export-ignore
+/.agents/skills/connect-agent-instructions/* export-ignore
+/.agents/skills/connect-agent-instructions/SKILL.md -export-ignore text eol=lf
+/.agents/skills/agent-handoff -export-ignore
+/.agents/skills/agent-handoff/* export-ignore
+/.agents/skills/agent-handoff/SKILL.md -export-ignore text eol=lf
+/.agents/skills/agent-handoff/assets -export-ignore
+/.agents/skills/agent-handoff/assets/* export-ignore
+/.agents/skills/agent-handoff/assets/handoff.md -export-ignore text eol=lf
 /instructions -export-ignore
 /instructions/* export-ignore
 /prompts -export-ignore
@@ -14,6 +30,9 @@
 /instructions/core/* export-ignore
 /instructions/governance -export-ignore
 /instructions/governance/* export-ignore
+/instructions/governance/assets -export-ignore
+/instructions/governance/assets/* export-ignore
+/instructions/governance/assets/routing-matrix-two-modes.svg -export-ignore text eol=lf
 /instructions/onboarding -export-ignore
 /instructions/onboarding/* export-ignore
 /instructions/profiles -export-ignore
@@ -73,6 +92,7 @@
 /instructions/profiles/dotnet-ravendb.md -export-ignore
 /instructions/profiles/frontend-spa-typescript.md -export-ignore
 /instructions/profiles/product-system-design.md -export-ignore
+/instructions/profiles/multi-agent-development.md -export-ignore text eol=lf
 /instructions/profiles/python-hardware-gpio.md -export-ignore
 /instructions/profiles/refactor-architecture.md -export-ignore
 /instructions/profiles/refactor-local.md -export-ignore

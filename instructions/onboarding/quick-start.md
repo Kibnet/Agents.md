@@ -63,6 +63,65 @@ $env:AGENTS_ROOT = "$PWD\.agents-catalog"
 Для `QUEST`-workflow агент создаёт итоговую спецификацию в локальном `.\specs\`, а canonical template выбранной формы берёт из `<AGENTS_ROOT>\templates\specs\`.
 Если нужен локальный `AGENTS.override.md`, применять его только после central stack как дополнительные локальные инструкции поверх него.
 
+## Навыки из одной ревизии
+
+Выберите тег или SHA, содержащий выбранные навыки. В чистом клоне выполните `git switch --detach <тег-или-SHA>`. Для установки из ZIP скачайте архив этой ревизии и распакуйте его. Откройте папку, где лежат `AGENTS.md` и `.agents/`. Укажите путь к этому каталогу в указателе проекта либо используйте проверенный глобальный указатель. Для обновления или отката выбирайте соответствующую ревизию каталога вместе с её навыками.
+
+В корне клона Codex и Gemini CLI обнаруживают папки под `.agents/skills` в поддерживаемом доверенном рабочем пространстве. Для работы **в других репозиториях** установите их в пользовательскую область клиента. Ниже пример первой установки из корня клона или распакованного ZIP.
+
+```powershell
+# Для Codex и Gemini CLI. Для локального Claude Code укажите .claude/skills.
+$skillsRoot = Join-Path ([Environment]::GetFolderPath('UserProfile')) '.agents/skills'
+$names = 'connect-agent-instructions', 'agent-handoff', 'coordinate-work'  # Для установки одного оставьте его имя.
+$required = @{
+    'connect-agent-instructions' = @('SKILL.md')
+    'agent-handoff' = @('SKILL.md', 'assets/handoff.md')
+    'coordinate-work' = @('SKILL.md')
+}
+foreach ($name in $names) {
+    if (!$required.ContainsKey($name)) { throw "Неизвестное имя навыка: $name" }
+    foreach ($file in $required[$name]) {
+        if (!(Test-Path -LiteralPath ".agents/skills/$name/$file" -PathType Leaf)) {
+            throw "В выбранной версии отсутствует $name/$file"
+        }
+    }
+}
+New-Item -ItemType Directory -Force -Path $skillsRoot -ErrorAction Stop | Out-Null
+foreach ($name in $names) {
+    $destination = Join-Path $skillsRoot $name
+    if (Test-Path -LiteralPath $destination) {
+        foreach ($file in $required[$name]) {
+            $old = (Get-FileHash -LiteralPath (Join-Path $destination $file) -ErrorAction Stop).Hash
+            if ($old -ne (Get-FileHash -LiteralPath ".agents/skills/$name/$file").Hash) {
+                throw "Проверьте локальные изменения в $destination перед обновлением."
+            }
+        }
+        continue
+    }
+    $stage = Join-Path (Split-Path -Parent $skillsRoot) ("install-" + [guid]::NewGuid())
+    Copy-Item -LiteralPath ".agents/skills/$name" -Destination $stage -Recurse -ErrorAction Stop
+    [IO.Directory]::Move($stage, $destination)
+}
+```
+
+При ручной установке копируйте каждую выбранную папку в пользовательский каталог навыков, если папка с таким именем там отсутствует. Если имя уже занято, перед обновлением сравните файлы и сохраните свои изменения. Сохраняйте `assets` вместе с `agent-handoff/SKILL.md`. Откройте новую сессию в репозитории продукта. В Codex вызовите `$connect-agent-instructions Проверь подключение, приведи одно центральное и одно локальное правило`, затем `$agent-handoff Подготовь в этом чате поручение по текущей задаче`. Для других клиентов выберите навык штатным способом или передайте его текст. В Codex при соседних файлах приоритет у `AGENTS.override.md`. Убедитесь, что фактический вход ведёт к центральному каталогу и сохраняет действующие локальные требования. [Codex](https://learn.chatgpt.com/docs/build-skills) · [Gemini CLI](https://geminicli.com/docs/cli/using-agent-skills/) · [Claude Code](https://code.claude.com/docs/en/skills)
+
+## Подключение в обычном ChatGPT
+
+Откройте пустой обычный чат либо добавьте источники в отдельный ChatGPT Project. Для примера «объясни каталог и подготовь передачу аналитической задачи» приложите следующие файлы **из одного ZIP**. Можно объединить их в текстовое вложение, подписав каждый раздел относительным путём. Добавьте локальное правило проекта.
+
+- `AGENTS.md` и `instructions/governance/routing-matrix.md`;
+- из `instructions/core/` — `creator-vibe-lens.md`, `model-behavior-baseline.md`, `collaboration-baseline.md` и `quest-governance.md`;
+- для передачи — `instructions/profiles/multi-agent-development.md`, `.agents/skills/agent-handoff/SKILL.md` и `.agents/skills/agent-handoff/assets/handoff.md`.
+
+Для режима координатора приложите тот же профиль и форму, `.agents/skills/coordinate-work/SKILL.md`, а для работы с кодом также `instructions/core/testing-baseline.md` и `instructions/governance/review-loops.md`. Установленный отдельно `coordinate-work` использует эти материалы из подключённого каталога. В новом сеансе Codex для проверки вызовите `$coordinate-work Включи режим координатора`. В обычном ChatGPT достаточно написать **«Включи режим координатора»**. Первым появится вопрос об инструменте. Выберите, например, отдельные чаты. Координатор предложит поручения и спросит, какие сессии задействовать. Передавайте между ними текст задачи, разрешённые материалы и версию, затем возвращайте ответы координатору. Для задачи с изменениями приложите также материалы QUEST, перечисленные ниже.
+
+Для начала в обычном режиме скопируйте следующий запрос, подставив свою ревизию и правило проекта.
+
+> Используй приложенный каталог Agents.md версии <тег или SHA>. Примени документы по типу задачи, затем локальное правило <правило>. Объясни назначение каталога. Когда я попрошу подготовить поручение, выдай его текст здесь. Если нужен дополнительный источник, укажи его путь и для чего он нужен.
+
+Для инженерной SPEC приложите также `instructions/core/quest-mode.md`, применимые профили, `instructions/governance/spec-linter.md`, соседние `spec-rubric.md` и `review-loops.md` и выбранную по `quest-governance.md` форму из `templates/specs/`. Передайте исходную задачу, материалы проекта и имеющуюся SPEC. Для продолжения EXEC получателю нужен доступ к подтверждению владельца для этой постановки. Сохранение в проекте и результаты тестов отмечайте после выполнения. Если в вашем ChatGPT workspace доступны Skills, можно также загрузить навык вместе с его ресурсами. [Проекты ChatGPT](https://help.openai.com/en/articles/10169521-projects-in-chatgpt) · [Skills в ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
+
 ## Связанные документы
 
 - [QUEST: выбор формы](../core/quest-governance.md)
