@@ -51,7 +51,7 @@ text{font-family:"Segoe UI",Arial,sans-serif;fill:#142f37}
 <rect x="320" y="608" width="574" height="92" rx="12" class="card team"/>
 <text x="338" y="635" class="tag green">ШАГ 4  ·  КОМАНДА ВЫБРАНА</text>
 <text x="338" y="662" class="heading">Координатор отвечает за результат</text>
-<text x="338" y="686" class="note">Распределить работу в текущей фазе. В SPEC — анализ и план.</text>
+<text x="338" y="686" class="note">Уже в SPEC поручить участникам анализ и подготовку плана.</text>
 <path d="M607 700 V725" class="path p-team" marker-end="url(#a-t)"/>
 <path d="M160 540 V725" class="path p-solo" marker-end="url(#a-s)"/>
 <rect x="26" y="729" width="868" height="83" rx="12" class="card gate"/>
@@ -64,7 +64,7 @@ text{font-family:"Segoe UI",Arial,sans-serif;fill:#142f37}
 <text x="43" y="902" class="note">Внести изменения в текущей</text>
 <text x="43" y="923" class="note">сессии по согласованной SPEC.</text>
 <rect x="320" y="842" width="574" height="107" rx="12" class="card team"/>
-<text x="338" y="873" class="heading green">Выдать поручения выбранным участникам</text>
+<text x="338" y="873" class="heading green">Выдать поручения на реализацию</text>
 <text x="338" y="902" class="note">Независимые части можно вести параллельно. В ручном чате</text>
 <text x="338" y="923" class="note">владелец переносит поручения и ответы между сессиями.</text>
 <path d="M607 949 V960 H460 V972" class="path p-team" marker-end="url(#a-t)"/>
