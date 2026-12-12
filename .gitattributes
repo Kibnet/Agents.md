@@ -4,6 +4,9 @@
 /.agents/* export-ignore
 /.agents/skills -export-ignore
 /.agents/skills/* export-ignore
+/.agents/skills/coordinate-work -export-ignore
+/.agents/skills/coordinate-work/* export-ignore
+/.agents/skills/coordinate-work/SKILL.md -export-ignore text eol=lf
 /.agents/skills/connect-agent-instructions -export-ignore
 /.agents/skills/connect-agent-instructions/* export-ignore
 /.agents/skills/connect-agent-instructions/SKILL.md -export-ignore text eol=lf
@@ -27,6 +30,9 @@
 /instructions/core/* export-ignore
 /instructions/governance -export-ignore
 /instructions/governance/* export-ignore
+/instructions/governance/assets -export-ignore
+/instructions/governance/assets/* export-ignore
+/instructions/governance/assets/routing-matrix-two-modes.svg -export-ignore text eol=lf
 /instructions/onboarding -export-ignore
 /instructions/onboarding/* export-ignore
 /instructions/profiles -export-ignore

@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="1544" viewBox="0 0 920 1544" role="img" aria-labelledby="title description" xml:lang="ru">
+<title id="title">Routing matrix — одна сессия и режим координатора</title>
+<desc id="description">Для задач с изменениями применяются routing matrix и QUEST. По умолчанию агент работает в одном чате. Шаг 1. По команде владельца «Включи режим координатора» текущий агент становится координатором. Шаг 2. Он спрашивает, в каком инструменте вести работу, и ждёт выбора владельца. Шаг 3. В выбранной среде проверяет доступных исполнителей или объясняет ограничения ручного чата, рекомендует роли и спрашивает, каких агентов или сессии задействовать. Шаг 4. После выбора состава координатор распределяет поручения в рамках действующей фазы и отвечает за достижение цели. Для реализации нужна подтверждённая SPEC. Для поручений без кода предусмотрена предметная проверка по критериям. Чужой код рецензирует другой участник или отдельная сессия того же агента. Тестировщик проверяет поведение и стыки по критериям. Координатор возвращает замечания автору, организует повторное ревью и тестирование исправлений и принимает итоговую версию.</desc>
+<style>
+text{font-family:"Segoe UI",Arial,sans-serif;fill:#142f37}
+.title{font-size:36px;font-weight:700}.heading{font-size:22px;font-weight:650}.question{font-size:22px;font-weight:650;fill:#115847}
+.copy{font-size:18px}.note{font-size:16px;fill:#445c61}.green{fill:#14604f}.blue{fill:#275477}.tag{font-size:15px;font-weight:700;letter-spacing:.3px}
+.paper{fill:#fafbf8}.neutral{fill:#fff;stroke:#a3b2af}.solo{fill:#eef4fa;stroke:#7092ae}.team{fill:#eaf6f0;stroke:#609784}.gate{fill:#fff3d7;stroke:#bd9344}.finish{fill:#214247}.light{fill:#fff}.card{stroke-width:1.5}
+.path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.4}.p-solo{stroke:#547994}.p-team{stroke:#38816b}.p-main{stroke:#738886}.loop{stroke-dasharray:5 5}
+</style>
+<defs>
+<marker id="a-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#547994" stroke-width="1.6"/></marker>
+<marker id="a-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#38816b" stroke-width="1.6"/></marker>
+<marker id="a-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#738886" stroke-width="1.6"/></marker>
+</defs><rect width="920" height="1544" class="paper"/>
+<text x="26" y="48" class="title">Два маршрута работы</text>
+<text x="27" y="79" class="note">Запрос владельца → AGENTS.md → routing matrix → требования QUEST для задачи с изменениями</text>
+<rect x="26" y="103" width="868" height="103" rx="12" class="card neutral"/>
+<text x="47" y="132" class="tag green">ШАГ 1  ·  ВКЛЮЧЕНИЕ РЕЖИМА</text>
+<text x="47" y="161" class="heading">Владелец дал команду «Включи режим координатора»?</text>
+<text x="47" y="188" class="copy">Агент может предложить режим и объяснить пользу. Решение принимает владелец.</text>
+<path d="M160 206 V259" class="path p-solo" marker-end="url(#a-s)"/>
+<path d="M606 206 V259" class="path p-team" marker-end="url(#a-t)"/>
+<text x="179" y="237" class="tag blue">НЕТ</text>
+<text x="623" y="237" class="tag green">ДА</text>
+<rect x="26" y="263" width="268" height="87" rx="12" class="card solo"/>
+<text x="43" y="292" class="heading blue">Одна сессия</text>
+<text x="43" y="317" class="note">В текущем чате ChatGPT</text>
+<text x="43" y="337" class="note">или Orca.</text>
+<rect x="320" y="263" width="574" height="111" rx="12" class="card team"/>
+<text x="338" y="291" class="tag green">ШАГ 2  ·  ВОПРОС 1</text>
+<text x="338" y="320" class="question">В каком инструменте ведём работу?</text>
+<text x="338" y="346" class="note">Текущий агент стал координатором. Владелец выбирает,</text>
+<text x="338" y="366" class="note">например, Orca или отдельные чаты ChatGPT.</text>
+<text x="620" y="389" class="note green">Владелец выбрал инструмент</text>
+<path d="M607 374 V389" class="path p-team" marker-end="url(#a-t)"/>
+<rect x="320" y="393" width="574" height="184" rx="12" class="card team"/>
+<text x="338" y="422" class="tag green">ШАГ 3  ·  ПРОВЕРКА ДОСТУПНОСТИ</text>
+<text x="338" y="450" class="note">В выбранном инструменте проверить, кто может взять</text>
+<text x="338" y="471" class="note">работу. В ручном чате указать, какие сведения недоступны.</text>
+<text x="338" y="492" class="note">Для кода предложить авторов, рецензентов и исполнителей тестов.</text>
+<text x="338" y="528" class="tag green">ВОПРОС 2</text>
+<text x="338" y="556" class="question">Каких агентов или какие сессии задействуем?</text>
+<text x="620" y="597" class="note green">Владелец выбрал состав</text>
+<path d="M607 577 V604" class="path p-team" marker-end="url(#a-t)"/>
+<path d="M160 350 V429" class="path p-solo" marker-end="url(#a-s)"/>
+<rect x="26" y="433" width="268" height="107" rx="12" class="card solo"/>
+<text x="43" y="463" class="heading blue">Подготовить SPEC</text>
+<text x="43" y="491" class="note">Зафиксировать цель, границы</text>
+<text x="43" y="512" class="note">и критерии приёмки.</text>
+<rect x="320" y="608" width="574" height="92" rx="12" class="card team"/>
+<text x="338" y="635" class="tag green">ШАГ 4  ·  КОМАНДА ВЫБРАНА</text>
+<text x="338" y="662" class="heading">Координатор отвечает за результат</text>
+<text x="338" y="686" class="note">Распределить работу в текущей фазе. В SPEC — анализ и план.</text>
+<path d="M607 700 V725" class="path p-team" marker-end="url(#a-t)"/>
+<path d="M160 540 V725" class="path p-solo" marker-end="url(#a-s)"/>
+<rect x="26" y="729" width="868" height="83" rx="12" class="card gate"/>
+<text x="460" y="762" class="heading" text-anchor="middle">Переход к реализации — «Спеку подтверждаю»</text>
+<text x="460" y="790" class="note" text-anchor="middle">Действует в обоих режимах. Уже подтверждённая SPEC сохраняет силу в согласованных границах.</text>
+<path d="M160 812 V838" class="path p-solo" marker-end="url(#a-s)"/>
+<path d="M607 812 V838" class="path p-team" marker-end="url(#a-t)"/>
+<rect x="26" y="842" width="268" height="107" rx="12" class="card solo"/>
+<text x="43" y="873" class="heading blue">Выполнить самому</text>
+<text x="43" y="902" class="note">Внести изменения в текущей</text>
+<text x="43" y="923" class="note">сессии по согласованной SPEC.</text>
+<rect x="320" y="842" width="574" height="107" rx="12" class="card team"/>
+<text x="338" y="873" class="heading green">Выдать поручения выбранным участникам</text>
+<text x="338" y="902" class="note">Независимые части можно вести параллельно. В ручном чате</text>
+<text x="338" y="923" class="note">владелец переносит поручения и ответы между сессиями.</text>
+<path d="M607 949 V960 H460 V972" class="path p-team" marker-end="url(#a-t)"/>
+<path d="M607 960 H753 V972" class="path p-team" marker-end="url(#a-t)"/>
+<rect x="320" y="976" width="279" height="54" rx="12" class="card team"/>
+<rect x="615" y="976" width="279" height="54" rx="12" class="card team"/>
+<text x="460" y="999" class="tag green" text-anchor="middle">ПОРУЧЕНИЕ А</text>
+<text x="460" y="1020" class="note" text-anchor="middle">Например, интерфейс</text>
+<text x="754" y="999" class="tag green" text-anchor="middle">ПОРУЧЕНИЕ Б</text>
+<text x="754" y="1020" class="note" text-anchor="middle">Например, API</text>
+<path d="M460 1030 V1046 H607" class="path p-team"/>
+<path d="M753 1030 V1046 H607 V1062" class="path p-team" marker-end="url(#a-t)"/>
+<path d="M160 949 V1062" class="path p-solo" marker-end="url(#a-s)"/>
+<rect x="26" y="1066" width="268" height="97" rx="12" class="card solo"/>
+<text x="43" y="1097" class="heading blue">Проверить решение</text>
+<text x="43" y="1125" class="note">Сверить результат с целью.</text>
+<text x="43" y="1146" class="note">При замечаниях исправить.</text>
+<rect x="320" y="1066" width="574" height="56" rx="12" class="card team"/>
+<text x="607" y="1090" class="heading green" text-anchor="middle">Что проверяем на общей версии?</text>
+<text x="607" y="1113" class="note" text-anchor="middle">Для кода — ревью и тесты. Для материалов — предметная проверка.</text>
+<path d="M320 1096 H306 V1186 H178 V1201" class="path p-team" marker-end="url(#a-t)"/>
+<rect x="56" y="1205" width="238" height="90" rx="12" class="card team"/>
+<text x="72" y="1231" class="tag green">ПОРУЧЕНИЕ БЕЗ КОДА</text>
+<text x="72" y="1258" class="note">Например, пройти сценарий</text>
+<text x="72" y="1280" class="note">по обновлённой инструкции.</text>
+<path d="M178 1295 V1359 H316" class="path p-team" marker-end="url(#a-t)"/>
+<path d="M607 1122 V1135 H460 V1146" class="path p-team" marker-end="url(#a-t)"/>
+<path d="M607 1135 H754 V1146" class="path p-team" marker-end="url(#a-t)"/>
+<rect x="320" y="1150" width="279" height="124" rx="12" class="card team"/>
+<rect x="615" y="1150" width="279" height="124" rx="12" class="card team"/>
+<text x="336" y="1182" class="heading green">Перекрёстное ревью</text>
+<text x="336" y="1208" class="note">Б проверяет изменения А,</text>
+<text x="336" y="1230" class="note">А — изменения Б. Сверить код</text>
+<text x="336" y="1252" class="note">и тесты с контрактом.</text>
+<text x="631" y="1182" class="heading green">Тестирование</text>
+<text x="631" y="1208" class="note">Проверить чужой участок и стык,</text>
+<text x="631" y="1230" class="note">запустить обязательные тесты.</text>
+<text x="631" y="1252" class="note">Записать версию и результат.</text>
+<path d="M460 1274 V1291 H607" class="path p-team"/>
+<path d="M754 1274 V1291 H607 V1304" class="path p-team" marker-end="url(#a-t)"/>
+<rect x="320" y="1308" width="574" height="106" rx="12" class="card team"/>
+<text x="338" y="1340" class="heading green">Координатор сверяет результаты</text>
+<text x="338" y="1367" class="note">После исправления кода повторить ревью и затронутые тесты.</text>
+<text x="338" y="1390" class="note">Для материалов повторно пройти исправленный сценарий.</text>
+<path d="M894 1343 H908 V895 H896" class="path p-team loop" marker-end="url(#a-t)"/>
+<path d="M26 1108 H12 V895 H24" class="path p-solo loop" marker-end="url(#a-s)"/>
+<path d="M160 1163 V1175 H36 V1435" class="path p-solo" marker-end="url(#a-s)"/>
+<path d="M607 1414 V1435" class="path p-team" marker-end="url(#a-t)"/>
+<rect x="26" y="1439" width="868" height="73" rx="12" class="card finish"/>
+<text x="460" y="1471" class="heading light" text-anchor="middle">Владельцу — результат и фактические проверки</text>
+<text x="460" y="1496" class="note light" text-anchor="middle">Если продолжение заблокировано, указать причину и открытые критерии приёмки.</text>
+<text x="26" y="1535" class="note">Для консультации без изменений действует обычный маршрут матрицы.</text>
+</svg>
