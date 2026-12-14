@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="920" height="1544" viewBox="0 0 920 1544" role="img" aria-labelledby="title description" xml:lang="ru">
-<title id="title">Routing matrix — одна сессия и режим координатора</title>
-<desc id="description">Для задач с изменениями применяются routing matrix и QUEST. По умолчанию агент работает в одном чате. Шаг 1. По команде владельца «Включи режим координатора» текущий агент становится координатором. Шаг 2. Он спрашивает, в каком инструменте вести работу, и ждёт выбора владельца. Шаг 3. В выбранной среде проверяет доступных исполнителей или объясняет ограничения ручного чата, рекомендует роли и спрашивает, каких агентов или сессии задействовать. Шаг 4. После выбора состава координатор распределяет поручения в рамках действующей фазы и отвечает за достижение цели. Для реализации нужна подтверждённая SPEC. Для поручений без кода предусмотрена предметная проверка по критериям. Чужой код рецензирует другой участник или отдельная сессия того же агента. Тестировщик проверяет поведение и стыки по критериям. Координатор возвращает замечания автору, организует повторное ревью и тестирование исправлений и принимает итоговую версию.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="1664" viewBox="0 0 920 1664" role="img" aria-labelledby="title description" xml:lang="ru">
+<title id="title">Два маршрута работы для задач QUEST</title>
+<desc id="description">Применимость QUEST зависит от типа задачи. Для задач QUEST по умолчанию агент работает в одной сессии. По команде владельца «Включи режим координатора» агент учитывает выбранные инструмент и участников, проверяет доступность и уточняет только недостающие решения. Для замены участника нужно согласие владельца. В обоих режимах агент проводит ревью SPEC, после подтверждения реализует решение и проверяет результат. Для крупной или рискованной задачи на обоих этапах привлекают независимого рецензента. Если рецензент или изоляция только для чтения недоступны, агент отдельно проверяет риски, указывает причину и остаточный риск. В команде другой участник проверяет код, а координатор сверяет ревью и результаты тестирования на общей версии. Для поручений без кода проверяют предметные критерии. После исправлений повторяют затронутые проверки.</desc>
 <style>
 text{font-family:"Segoe UI",Arial,sans-serif;fill:#142f37}
 .title{font-size:36px;font-weight:700}.heading{font-size:22px;font-weight:650}.question{font-size:22px;font-weight:650;fill:#115847}
@@ -12,9 +12,9 @@ text{font-family:"Segoe UI",Arial,sans-serif;fill:#142f37}
 <marker id="a-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#547994" stroke-width="1.6"/></marker>
 <marker id="a-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#38816b" stroke-width="1.6"/></marker>
 <marker id="a-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#738886" stroke-width="1.6"/></marker>
-</defs><rect width="920" height="1544" class="paper"/>
-<text x="26" y="48" class="title">Два маршрута работы</text>
-<text x="27" y="79" class="note">Запрос владельца → AGENTS.md → routing matrix → требования QUEST для задачи с изменениями</text>
+</defs><rect width="920" height="1664" class="paper"/>
+<text x="26" y="48" class="title">Два маршрута работы с QUEST</text>
+<text x="27" y="79" class="note">Сначала определите тип задачи. Правила quest-governance указывают, когда нужна SPEC.</text>
 <rect x="26" y="103" width="868" height="103" rx="12" class="card neutral"/>
 <text x="47" y="132" class="tag green">ШАГ 1  ·  ВКЛЮЧЕНИЕ РЕЖИМА</text>
 <text x="47" y="161" class="heading">Владелец дал команду «Включи режим координатора»?</text>
@@ -28,18 +28,18 @@ text{font-family:"Segoe UI",Arial,sans-serif;fill:#142f37}
 <text x="43" y="317" class="note">В текущем чате ChatGPT</text>
 <text x="43" y="337" class="note">или Orca.</text>
 <rect x="320" y="263" width="574" height="111" rx="12" class="card team"/>
-<text x="338" y="291" class="tag green">ШАГ 2  ·  ВОПРОС 1</text>
+<text x="338" y="291" class="tag green">ШАГ 2  ·  ЕСЛИ ИНСТРУМЕНТ ЕЩЁ НЕ ВЫБРАН</text>
 <text x="338" y="320" class="question">В каком инструменте ведём работу?</text>
-<text x="338" y="346" class="note">Текущий агент стал координатором. Владелец выбирает,</text>
-<text x="338" y="366" class="note">например, Orca или отдельные чаты ChatGPT.</text>
+<text x="338" y="346" class="note">Если владелец уже назвал Orca или отдельные чаты,</text>
+<text x="338" y="366" class="note">сразу проверить доступность участников в выбранной среде.</text>
 <text x="620" y="389" class="note green">Владелец выбрал инструмент</text>
 <path d="M607 374 V389" class="path p-team" marker-end="url(#a-t)"/>
 <rect x="320" y="393" width="574" height="184" rx="12" class="card team"/>
 <text x="338" y="422" class="tag green">ШАГ 3  ·  ПРОВЕРКА ДОСТУПНОСТИ</text>
-<text x="338" y="450" class="note">В выбранном инструменте проверить, кто может взять</text>
-<text x="338" y="471" class="note">работу. В ручном чате указать, какие сведения недоступны.</text>
-<text x="338" y="492" class="note">Для кода предложить авторов, рецензентов и исполнителей тестов.</text>
-<text x="338" y="528" class="tag green">ВОПРОС 2</text>
+<text x="338" y="450" class="note">Проверить выбранных участников. Если все доступны,</text>
+<text x="338" y="471" class="note">перейти к шагу 4. Замену согласовать с владельцем.</text>
+<text x="338" y="492" class="note">Если доступность чатов неизвестна, уточнить её у владельца.</text>
+<text x="338" y="528" class="tag green">ЕСЛИ СОСТАВ ЕЩЁ НЕ ВЫБРАН</text>
 <text x="338" y="556" class="question">Каких агентов или какие сессии задействуем?</text>
 <text x="620" y="597" class="note green">Владелец выбрал состав</text>
 <path d="M607 577 V604" class="path p-team" marker-end="url(#a-t)"/>
@@ -55,8 +55,8 @@ text{font-family:"Segoe UI",Arial,sans-serif;fill:#142f37}
 <path d="M607 700 V725" class="path p-team" marker-end="url(#a-t)"/>
 <path d="M160 540 V725" class="path p-solo" marker-end="url(#a-s)"/>
 <rect x="26" y="729" width="868" height="83" rx="12" class="card gate"/>
-<text x="460" y="762" class="heading" text-anchor="middle">Переход к реализации — «Спеку подтверждаю»</text>
-<text x="460" y="790" class="note" text-anchor="middle">Действует в обоих режимах. Уже подтверждённая SPEC сохраняет силу в согласованных границах.</text>
+<text x="460" y="762" class="heading" text-anchor="middle">После ревью SPEC владелец говорит «Спеку подтверждаю»</text>
+<text x="460" y="790" class="note" text-anchor="middle">Правила ревью приведены ниже. Подтверждение сохраняет силу в согласованных границах.</text>
 <path d="M160 812 V838" class="path p-solo" marker-end="url(#a-s)"/>
 <path d="M607 812 V838" class="path p-team" marker-end="url(#a-t)"/>
 <rect x="26" y="842" width="268" height="107" rx="12" class="card solo"/>
@@ -88,8 +88,8 @@ text{font-family:"Segoe UI",Arial,sans-serif;fill:#142f37}
 <path d="M320 1096 H306 V1186 H178 V1201" class="path p-team" marker-end="url(#a-t)"/>
 <rect x="56" y="1205" width="238" height="90" rx="12" class="card team"/>
 <text x="72" y="1231" class="tag green">ПОРУЧЕНИЕ БЕЗ КОДА</text>
-<text x="72" y="1258" class="note">Например, пройти сценарий</text>
-<text x="72" y="1280" class="note">по обновлённой инструкции.</text>
+<text x="72" y="1258" class="note">Пройти сценарий по</text>
+<text x="72" y="1280" class="note">обновлённой инструкции.</text>
 <path d="M178 1295 V1359 H316" class="path p-team" marker-end="url(#a-t)"/>
 <path d="M607 1122 V1135 H460 V1146" class="path p-team" marker-end="url(#a-t)"/>
 <path d="M607 1135 H754 V1146" class="path p-team" marker-end="url(#a-t)"/>
@@ -111,10 +111,16 @@ text{font-family:"Segoe UI",Arial,sans-serif;fill:#142f37}
 <text x="338" y="1390" class="note">Для материалов повторно пройти исправленный сценарий.</text>
 <path d="M894 1343 H908 V895 H896" class="path p-team loop" marker-end="url(#a-t)"/>
 <path d="M26 1108 H12 V895 H24" class="path p-solo loop" marker-end="url(#a-s)"/>
-<path d="M160 1163 V1175 H36 V1435" class="path p-solo" marker-end="url(#a-s)"/>
+<path d="M160 1163 V1175 H36 V1424 H160 V1435" class="path p-solo" marker-end="url(#a-s)"/>
 <path d="M607 1414 V1435" class="path p-team" marker-end="url(#a-t)"/>
-<rect x="26" y="1439" width="868" height="73" rx="12" class="card finish"/>
-<text x="460" y="1471" class="heading light" text-anchor="middle">Владельцу — результат и фактические проверки</text>
-<text x="460" y="1496" class="note light" text-anchor="middle">Если продолжение заблокировано, указать причину и открытые критерии приёмки.</text>
-<text x="26" y="1535" class="note">Для консультации без изменений действует обычный маршрут матрицы.</text>
+<rect x="26" y="1439" width="868" height="103" rx="12" class="card neutral"/>
+<text x="460" y="1468" class="heading" text-anchor="middle">Обязательное ревью SPEC и EXEC в обоих режимах</text>
+<text x="460" y="1494" class="note" text-anchor="middle">Для крупной или рискованной задачи привлеките независимого рецензента на обоих этапах.</text>
+<text x="460" y="1517" class="note" text-anchor="middle">Если рецензент или режим только для чтения недоступны, отдельно проверьте риски.</text>
+<text x="460" y="1536" class="note" text-anchor="middle">Укажите причину и оставшиеся риски.</text>
+<path d="M460 1542 V1556" class="path p-main" marker-end="url(#a-m)"/>
+<rect x="26" y="1560" width="868" height="73" rx="12" class="card finish"/>
+<text x="460" y="1592" class="heading light" text-anchor="middle">Владельцу — результат и фактические проверки</text>
+<text x="460" y="1617" class="note light" text-anchor="middle">Если продолжение заблокировано, указать причину и открытые критерии приёмки.</text>
+<text x="26" y="1655" class="note">Для консультаций и других задач вне QUEST выберите маршрут по матрице.</text>
 </svg>
