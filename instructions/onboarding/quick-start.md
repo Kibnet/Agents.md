@@ -79,28 +79,38 @@ $required = @{
     'coordinate-work' = @('SKILL.md')
 }
 
+$expectedHashes = @{}
+$verifyCopy = {
+    param($name, $directory)
+    foreach ($file in $required[$name]) {
+        $local = Join-Path $directory $file
+        if (!(Test-Path -LiteralPath $local -PathType Leaf -ErrorAction Stop)) {
+            throw "Неполная копия. Проверьте $local"
+        }
+        $actual = (Get-FileHash -LiteralPath $local -ErrorAction Stop).Hash
+        if ($actual -ne $expectedHashes["$name/$file"]) {
+            throw "Содержимое $local отличается от выбранной ревизии."
+        }
+    }
+}
+
 # Проверить всю выборку до создания первой папки.
 $pending = foreach ($name in $names) {
     if (!$required.ContainsKey($name)) { throw "Неизвестное имя навыка: $name" }
-    $destination = Join-Path $skillsRoot $name
-    $exists = Test-Path -LiteralPath $destination -ErrorAction Stop
     foreach ($file in $required[$name]) {
         $source = ".agents/skills/$name/$file"
         if (!(Test-Path -LiteralPath $source -PathType Leaf -ErrorAction Stop)) {
             throw "В выбранной версии отсутствует $name/$file"
         }
-        if ($exists) {
-            $local = Join-Path $destination $file
-            if (!(Test-Path -LiteralPath $local -PathType Leaf -ErrorAction Stop)) {
-                throw "Неполная установка. Проверьте $local"
-            }
-            $old = (Get-FileHash -LiteralPath $local -ErrorAction Stop).Hash
-            if ($old -ne (Get-FileHash -LiteralPath $source -ErrorAction Stop).Hash) {
-                throw "Проверьте локальные изменения в $destination перед обновлением."
-            }
-        }
+        $expectedHashes["$name/$file"] = (Get-FileHash -LiteralPath $source -ErrorAction Stop).Hash
     }
-    if ($exists) { Write-Host "Уже установлен $name" } else { $name }
+    $destination = Join-Path $skillsRoot $name
+    if (Test-Path -LiteralPath $destination -ErrorAction Stop) {
+        & $verifyCopy $name $destination
+        Write-Host "Уже установлен $name"
+    } else {
+        $name
+    }
 }
 
 if ($pending) {
@@ -109,11 +119,24 @@ if ($pending) {
     New-Item -ItemType Directory -Path $stage -ErrorAction Stop | Out-Null
     try {
         foreach ($name in $pending) {
-            Copy-Item -LiteralPath ".agents/skills/$name" -Destination $stage -Recurse -ErrorAction Stop
+            foreach ($file in $required[$name]) {
+                $target = Join-Path $stage "$name/$file"
+                $folder = Split-Path -Parent $target
+                New-Item -ItemType Directory -Force -Path $folder -ErrorAction Stop | Out-Null
+                Copy-Item -LiteralPath ".agents/skills/$name/$file" -Destination $target -ErrorAction Stop
+            }
+        }
+        # За время копирования другой процесс мог изменить уже установленные файлы.
+        foreach ($name in $names) {
+            $parent = if ($name -in $pending) { $stage } else { $skillsRoot }
+            & $verifyCopy $name (Join-Path $parent $name)
         }
         foreach ($name in $pending) {
             [IO.Directory]::Move((Join-Path $stage $name), (Join-Path $skillsRoot $name))
             Write-Host "Установлен $name"
+        }
+        foreach ($name in $names) {
+            & $verifyCopy $name (Join-Path $skillsRoot $name)
         }
     }
     finally {
