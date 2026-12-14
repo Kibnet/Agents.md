@@ -78,31 +78,51 @@ $required = @{
     'agent-handoff' = @('SKILL.md', 'assets/handoff.md')
     'coordinate-work' = @('SKILL.md')
 }
-foreach ($name in $names) {
+
+# Проверить всю выборку до создания первой папки.
+$pending = foreach ($name in $names) {
     if (!$required.ContainsKey($name)) { throw "Неизвестное имя навыка: $name" }
+    $destination = Join-Path $skillsRoot $name
+    $exists = Test-Path -LiteralPath $destination -ErrorAction Stop
     foreach ($file in $required[$name]) {
-        if (!(Test-Path -LiteralPath ".agents/skills/$name/$file" -PathType Leaf)) {
+        $source = ".agents/skills/$name/$file"
+        if (!(Test-Path -LiteralPath $source -PathType Leaf -ErrorAction Stop)) {
             throw "В выбранной версии отсутствует $name/$file"
         }
-    }
-}
-New-Item -ItemType Directory -Force -Path $skillsRoot -ErrorAction Stop | Out-Null
-foreach ($name in $names) {
-    $destination = Join-Path $skillsRoot $name
-    if (Test-Path -LiteralPath $destination) {
-        foreach ($file in $required[$name]) {
-            $old = (Get-FileHash -LiteralPath (Join-Path $destination $file) -ErrorAction Stop).Hash
-            if ($old -ne (Get-FileHash -LiteralPath ".agents/skills/$name/$file").Hash) {
+        if ($exists) {
+            $local = Join-Path $destination $file
+            if (!(Test-Path -LiteralPath $local -PathType Leaf -ErrorAction Stop)) {
+                throw "Неполная установка. Проверьте $local"
+            }
+            $old = (Get-FileHash -LiteralPath $local -ErrorAction Stop).Hash
+            if ($old -ne (Get-FileHash -LiteralPath $source -ErrorAction Stop).Hash) {
                 throw "Проверьте локальные изменения в $destination перед обновлением."
             }
         }
-        continue
     }
+    if ($exists) { Write-Host "Уже установлен $name" } else { $name }
+}
+
+if ($pending) {
+    New-Item -ItemType Directory -Force -Path $skillsRoot -ErrorAction Stop | Out-Null
     $stage = Join-Path (Split-Path -Parent $skillsRoot) ("install-" + [guid]::NewGuid())
-    Copy-Item -LiteralPath ".agents/skills/$name" -Destination $stage -Recurse -ErrorAction Stop
-    [IO.Directory]::Move($stage, $destination)
+    New-Item -ItemType Directory -Path $stage -ErrorAction Stop | Out-Null
+    try {
+        foreach ($name in $pending) {
+            Copy-Item -LiteralPath ".agents/skills/$name" -Destination $stage -Recurse -ErrorAction Stop
+        }
+        foreach ($name in $pending) {
+            [IO.Directory]::Move((Join-Path $stage $name), (Join-Path $skillsRoot $name))
+            Write-Host "Установлен $name"
+        }
+    }
+    finally {
+        Remove-Item -LiteralPath $stage -Recurse -Force -ErrorAction Stop
+    }
 }
 ```
+
+Если одна из выбранных папок содержит другую версию или в ней отсутствует обязательный файл, проверка остановит установку до записи. Скрипт сначала готовит все копии, затем переносит папки по одной. Если перенос прервался, уже установленные навыки перечислены в выводе. Устраните причину ошибки и повторите запуск. Скрипт пропустит совпадающие копии и сохранит папку, которую успел создать другой процесс.
 
 При ручной установке копируйте каждую выбранную папку в пользовательский каталог навыков, если папка с таким именем там отсутствует. Если имя уже занято, перед обновлением сравните файлы и сохраните свои изменения. Сохраняйте `assets` вместе с `agent-handoff/SKILL.md`. Откройте новую сессию в репозитории продукта. В Codex вызовите `$connect-agent-instructions Проверь подключение, приведи одно центральное и одно локальное правило`, затем `$agent-handoff Подготовь в этом чате поручение по текущей задаче`. Для других клиентов выберите навык штатным способом или передайте его текст. В Codex при соседних файлах приоритет у `AGENTS.override.md`. Убедитесь, что фактический вход ведёт к центральному каталогу и сохраняет действующие локальные требования. [Codex](https://learn.chatgpt.com/docs/build-skills) · [Gemini CLI](https://geminicli.com/docs/cli/using-agent-skills/) · [Claude Code](https://code.claude.com/docs/en/skills)
 
