@@ -85,7 +85,7 @@ $verifyCopy = {
     # Локальная политика Codex может менять вызов навыка даже при совпадающем SKILL.md.
     $metadata = Join-Path $directory 'agents/openai.yaml'
     if ('agents/openai.yaml' -notin $required[$name] -and (Test-Path -LiteralPath $metadata -ErrorAction Stop)) {
-        throw "Локальный файл $metadata не входит в комплект навыка. Сохраните настройки перед обновлением."
+        throw "Путь $metadata не входит в комплект навыка. Сохраните локальные настройки перед обновлением."
     }
     foreach ($file in $required[$name]) {
         $local = Join-Path $directory $file
@@ -140,13 +140,13 @@ if ($pending) {
             [IO.Directory]::Move((Join-Path $stage $name), (Join-Path $skillsRoot $name))
             Write-Host "Установлен $name"
         }
-        foreach ($name in $names) {
-            & $verifyCopy $name (Join-Path $skillsRoot $name)
-        }
     }
     finally {
         Remove-Item -LiteralPath $stage -Recurse -Force -ErrorAction Stop
     }
+}
+foreach ($name in $names) {
+    & $verifyCopy $name (Join-Path $skillsRoot $name)
 }
 ```
 
