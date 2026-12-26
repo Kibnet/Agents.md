@@ -32,6 +32,7 @@
 /instructions/governance/* export-ignore
 /instructions/governance/assets -export-ignore
 /instructions/governance/assets/* export-ignore
+/instructions/governance/assets/coordination-flow.svg -export-ignore text eol=lf
 /instructions/governance/assets/routing-matrix-two-modes.svg -export-ignore text eol=lf
 /instructions/onboarding -export-ignore
 /instructions/onboarding/* export-ignore

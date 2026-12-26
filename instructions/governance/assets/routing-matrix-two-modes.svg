@@ -1,126 +1,281 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="920" height="1664" viewBox="0 0 920 1664" role="img" aria-labelledby="title description" xml:lang="ru">
-<title id="title">Два маршрута работы для задач QUEST</title>
-<desc id="description">Применимость QUEST зависит от типа задачи. Для задач QUEST по умолчанию агент работает в одной сессии. По команде владельца «Включи режим координатора» агент учитывает выбранные инструмент и участников, проверяет доступность и уточняет только недостающие решения. Для замены участника нужно согласие владельца. В обоих режимах агент проводит ревью SPEC, после подтверждения реализует решение и проверяет результат. Для крупной или рискованной задачи на обоих этапах привлекают независимого рецензента. Если рецензент или изоляция только для чтения недоступны, агент отдельно проверяет риски, указывает причину и остаточный риск. В команде другой участник проверяет код, а координатор сверяет ревью и результаты тестирования на общей версии. Для поручений без кода проверяют предметные критерии. После исправлений повторяют затронутые проверки.</desc>
-<style>
-text{font-family:"Segoe UI",Arial,sans-serif;fill:#142f37}
-.title{font-size:36px;font-weight:700}.heading{font-size:22px;font-weight:650}.question{font-size:22px;font-weight:650;fill:#115847}
-.copy{font-size:18px}.note{font-size:16px;fill:#445c61}.green{fill:#14604f}.blue{fill:#275477}.tag{font-size:15px;font-weight:700;letter-spacing:.3px}
-.paper{fill:#fafbf8}.neutral{fill:#fff;stroke:#a3b2af}.solo{fill:#eef4fa;stroke:#7092ae}.team{fill:#eaf6f0;stroke:#609784}.gate{fill:#fff3d7;stroke:#bd9344}.finish{fill:#214247}.light{fill:#fff}.card{stroke-width:1.5}
-.path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.4}.p-solo{stroke:#547994}.p-team{stroke:#38816b}.p-main{stroke:#738886}.loop{stroke-dasharray:5 5}
-</style>
-<defs>
-<marker id="a-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#547994" stroke-width="1.6"/></marker>
-<marker id="a-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#38816b" stroke-width="1.6"/></marker>
-<marker id="a-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#738886" stroke-width="1.6"/></marker>
-</defs><rect width="920" height="1664" class="paper"/>
-<text x="26" y="48" class="title">Два маршрута работы с QUEST</text>
-<text x="27" y="79" class="note">Сначала определите тип задачи. Правила quest-governance указывают, когда нужна SPEC.</text>
-<rect x="26" y="103" width="868" height="103" rx="12" class="card neutral"/>
-<text x="47" y="132" class="tag green">ШАГ 1  ·  ВКЛЮЧЕНИЕ РЕЖИМА</text>
-<text x="47" y="161" class="heading">Владелец дал команду «Включи режим координатора»?</text>
-<text x="47" y="188" class="copy">Агент может предложить режим и объяснить пользу. Решение принимает владелец.</text>
-<path d="M160 206 V259" class="path p-solo" marker-end="url(#a-s)"/>
-<path d="M606 206 V259" class="path p-team" marker-end="url(#a-t)"/>
-<text x="179" y="237" class="tag blue">НЕТ</text>
-<text x="623" y="237" class="tag green">ДА</text>
-<rect x="26" y="263" width="268" height="87" rx="12" class="card solo"/>
-<text x="43" y="292" class="heading blue">Одна сессия</text>
-<text x="43" y="317" class="note">В текущем чате ChatGPT</text>
-<text x="43" y="337" class="note">или Orca.</text>
-<rect x="320" y="263" width="574" height="111" rx="12" class="card team"/>
-<text x="338" y="291" class="tag green">ШАГ 2  ·  ЕСЛИ ИНСТРУМЕНТ ЕЩЁ НЕ ВЫБРАН</text>
-<text x="338" y="320" class="question">В каком инструменте ведём работу?</text>
-<text x="338" y="346" class="note">Если владелец уже назвал Orca или отдельные чаты,</text>
-<text x="338" y="366" class="note">сразу проверить доступность участников в выбранной среде.</text>
-<text x="620" y="389" class="note green">Владелец выбрал инструмент</text>
-<path d="M607 374 V389" class="path p-team" marker-end="url(#a-t)"/>
-<rect x="320" y="393" width="574" height="184" rx="12" class="card team"/>
-<text x="338" y="422" class="tag green">ШАГ 3  ·  ПРОВЕРКА ДОСТУПНОСТИ</text>
-<text x="338" y="450" class="note">Проверить выбранных участников. Если все доступны,</text>
-<text x="338" y="471" class="note">перейти к шагу 4. Замену согласовать с владельцем.</text>
-<text x="338" y="492" class="note">Если доступность чатов неизвестна, уточнить её у владельца.</text>
-<text x="338" y="528" class="tag green">ЕСЛИ СОСТАВ ЕЩЁ НЕ ВЫБРАН</text>
-<text x="338" y="556" class="question">Каких агентов или какие сессии задействуем?</text>
-<text x="620" y="597" class="note green">Владелец выбрал состав</text>
-<path d="M607 577 V604" class="path p-team" marker-end="url(#a-t)"/>
-<path d="M160 350 V429" class="path p-solo" marker-end="url(#a-s)"/>
-<rect x="26" y="433" width="268" height="107" rx="12" class="card solo"/>
-<text x="43" y="463" class="heading blue">Подготовить SPEC</text>
-<text x="43" y="491" class="note">Зафиксировать цель, границы</text>
-<text x="43" y="512" class="note">и критерии приёмки.</text>
-<rect x="320" y="608" width="574" height="92" rx="12" class="card team"/>
-<text x="338" y="635" class="tag green">ШАГ 4  ·  КОМАНДА ВЫБРАНА</text>
-<text x="338" y="662" class="heading">Координатор отвечает за результат</text>
-<text x="338" y="686" class="note">Уже в SPEC поручить участникам анализ и подготовку плана.</text>
-<path d="M607 700 V725" class="path p-team" marker-end="url(#a-t)"/>
-<path d="M160 540 V725" class="path p-solo" marker-end="url(#a-s)"/>
-<rect x="26" y="729" width="868" height="83" rx="12" class="card gate"/>
-<text x="460" y="762" class="heading" text-anchor="middle">После ревью SPEC владелец говорит «Спеку подтверждаю»</text>
-<text x="460" y="790" class="note" text-anchor="middle">Правила ревью приведены ниже. Подтверждение сохраняет силу в согласованных границах.</text>
-<path d="M160 812 V838" class="path p-solo" marker-end="url(#a-s)"/>
-<path d="M607 812 V838" class="path p-team" marker-end="url(#a-t)"/>
-<rect x="26" y="842" width="268" height="107" rx="12" class="card solo"/>
-<text x="43" y="873" class="heading blue">Выполнить самому</text>
-<text x="43" y="902" class="note">Внести изменения в текущей</text>
-<text x="43" y="923" class="note">сессии по согласованной SPEC.</text>
-<rect x="320" y="842" width="574" height="107" rx="12" class="card team"/>
-<text x="338" y="873" class="heading green">Выдать поручения на реализацию</text>
-<text x="338" y="902" class="note">Независимые части можно вести параллельно. В ручном чате</text>
-<text x="338" y="923" class="note">владелец переносит поручения и ответы между сессиями.</text>
-<path d="M607 949 V960 H460 V972" class="path p-team" marker-end="url(#a-t)"/>
-<path d="M607 960 H753 V972" class="path p-team" marker-end="url(#a-t)"/>
-<rect x="320" y="976" width="279" height="54" rx="12" class="card team"/>
-<rect x="615" y="976" width="279" height="54" rx="12" class="card team"/>
-<text x="460" y="999" class="tag green" text-anchor="middle">ПОРУЧЕНИЕ А</text>
-<text x="460" y="1020" class="note" text-anchor="middle">Например, интерфейс</text>
-<text x="754" y="999" class="tag green" text-anchor="middle">ПОРУЧЕНИЕ Б</text>
-<text x="754" y="1020" class="note" text-anchor="middle">Например, API</text>
-<path d="M460 1030 V1046 H607" class="path p-team"/>
-<path d="M753 1030 V1046 H607 V1062" class="path p-team" marker-end="url(#a-t)"/>
-<path d="M160 949 V1062" class="path p-solo" marker-end="url(#a-s)"/>
-<rect x="26" y="1066" width="268" height="97" rx="12" class="card solo"/>
-<text x="43" y="1097" class="heading blue">Проверить решение</text>
-<text x="43" y="1125" class="note">Сверить результат с целью.</text>
-<text x="43" y="1146" class="note">При замечаниях исправить.</text>
-<rect x="320" y="1066" width="574" height="56" rx="12" class="card team"/>
-<text x="607" y="1090" class="heading green" text-anchor="middle">Что проверяем на общей версии?</text>
-<text x="607" y="1113" class="note" text-anchor="middle">Для кода — ревью и тесты. Для материалов — предметная проверка.</text>
-<path d="M320 1096 H306 V1186 H178 V1201" class="path p-team" marker-end="url(#a-t)"/>
-<rect x="56" y="1205" width="238" height="90" rx="12" class="card team"/>
-<text x="72" y="1231" class="tag green">ПОРУЧЕНИЕ БЕЗ КОДА</text>
-<text x="72" y="1258" class="note">Пройти сценарий по</text>
-<text x="72" y="1280" class="note">обновлённой инструкции.</text>
-<path d="M178 1295 V1359 H316" class="path p-team" marker-end="url(#a-t)"/>
-<path d="M607 1122 V1135 H460 V1146" class="path p-team" marker-end="url(#a-t)"/>
-<path d="M607 1135 H754 V1146" class="path p-team" marker-end="url(#a-t)"/>
-<rect x="320" y="1150" width="279" height="124" rx="12" class="card team"/>
-<rect x="615" y="1150" width="279" height="124" rx="12" class="card team"/>
-<text x="336" y="1182" class="heading green">Перекрёстное ревью</text>
-<text x="336" y="1208" class="note">Б проверяет изменения А,</text>
-<text x="336" y="1230" class="note">А — изменения Б. Сверить код</text>
-<text x="336" y="1252" class="note">и тесты с контрактом.</text>
-<text x="631" y="1182" class="heading green">Тестирование</text>
-<text x="631" y="1208" class="note">Проверить чужой участок и стык,</text>
-<text x="631" y="1230" class="note">запустить обязательные тесты.</text>
-<text x="631" y="1252" class="note">Записать версию и результат.</text>
-<path d="M460 1274 V1291 H607" class="path p-team"/>
-<path d="M754 1274 V1291 H607 V1304" class="path p-team" marker-end="url(#a-t)"/>
-<rect x="320" y="1308" width="574" height="106" rx="12" class="card team"/>
-<text x="338" y="1340" class="heading green">Координатор сверяет результаты</text>
-<text x="338" y="1367" class="note">После исправления кода повторить ревью и затронутые тесты.</text>
-<text x="338" y="1390" class="note">Для материалов повторно пройти исправленный сценарий.</text>
-<path d="M894 1343 H908 V895 H896" class="path p-team loop" marker-end="url(#a-t)"/>
-<path d="M26 1108 H12 V895 H24" class="path p-solo loop" marker-end="url(#a-s)"/>
-<path d="M160 1163 V1175 H36 V1424 H160 V1435" class="path p-solo" marker-end="url(#a-s)"/>
-<path d="M607 1414 V1435" class="path p-team" marker-end="url(#a-t)"/>
-<rect x="26" y="1439" width="868" height="103" rx="12" class="card neutral"/>
-<text x="460" y="1468" class="heading" text-anchor="middle">Обязательное ревью SPEC и EXEC в обоих режимах</text>
-<text x="460" y="1494" class="note" text-anchor="middle">Для крупной или рискованной задачи привлеките независимого рецензента на обоих этапах.</text>
-<text x="460" y="1517" class="note" text-anchor="middle">Если рецензент или режим только для чтения недоступны, отдельно проверьте риски.</text>
-<text x="460" y="1536" class="note" text-anchor="middle">Укажите причину и оставшиеся риски.</text>
-<path d="M460 1542 V1556" class="path p-main" marker-end="url(#a-m)"/>
-<rect x="26" y="1560" width="868" height="73" rx="12" class="card finish"/>
-<text x="460" y="1592" class="heading light" text-anchor="middle">Владельцу — результат и фактические проверки</text>
-<text x="460" y="1617" class="note light" text-anchor="middle">Если продолжение заблокировано, указать причину и открытые критерии приёмки.</text>
-<text x="26" y="1655" class="note">Для консультаций и других задач вне QUEST выберите маршрут по матрице.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="2818" viewBox="0 0 1200 2818" role="img" aria-labelledby="title desc" xml:lang="ru">
+<title id="title">От цели до приёмки. Одна сессия и команда</title>
+<desc id="desc">По умолчанию работает одна сессия. По команде владельца текущий агент координирует разных агентов или несколько сессий. Анализ и продуктовые материалы по действующему процессу могут завершиться без SPEC. Инженерные изменения требуют QUEST. После подтверждения SPEC работа идёт в согласованных границах. Координатор объединяет результаты и сверяет ревью и проверки общей версии. Знаком плюс отмечены дополнительные проверки.</desc>
+<style>text{font-family:Inter,Arial,"Liberation Sans",sans-serif}</style>
+<rect x="0" y="0" width="1200" height="2818" rx="0" fill="#F5F8FA" stroke="none" stroke-width="1.8"/>
+<text x="53" y="41" text-anchor="start" font-weight="700" font-size="16.5" fill="#145993">AGENTS.MD     /     СХЕМА РАБОТЫ</text>
+<text x="1147" y="41" text-anchor="end" font-weight="700" font-size="16.5" fill="#435F72">ОБЩИЙ ГРАФ     /     01</text>
+<text x="50" y="100" text-anchor="start" font-weight="700" font-size="44" fill="#132E45">От цели до приёмки</text>
+<text x="53" y="139" text-anchor="start" font-weight="400" font-size="21" fill="#2D495F">Работу можно вести в одной сессии, поручить разным агентам или разделить между сессиями.</text>
+<rect x="52" y="162" width="1096" height="44" rx="10" fill="#F0EBFC" stroke="none" stroke-width="1.8"/>
+<circle cx="216.533203125" cy="184.5" r="10" fill="#603C99"/>
+<polyline points="211.533203125,184.5 221.533203125,184.5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="216.533203125,179.5 216.533203125,189.5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text textLength="758.9" lengthAdjust="spacingAndGlyphs" x="234.533203125" y="191" text-anchor="start" font-weight="700" font-size="18.5" fill="#603C99">Знак «плюс» отмечает проверки, которые помогают сохранить исходную цель.</text>
+<rect x="52.0" y="232" width="684" height="107" rx="14" fill="#FFFFFF" stroke="#C2D2DF" stroke-width="1.8"/>
+<text x="394" y="264" text-anchor="middle" font-weight="700" font-size="24" fill="#132E45">Цель владельца</text>
+<text x="394" y="293" text-anchor="middle" font-weight="400" font-size="19" fill="#2D495F">Определить ожидаемый результат и границы задачи.</text>
+<circle cx="110.244873046875" cy="311.5" r="10" fill="#603C99"/>
+<polyline points="105.244873046875,311.5 115.244873046875,311.5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="110.244873046875,306.5 110.244873046875,316.5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text textLength="559.5" lengthAdjust="spacingAndGlyphs" x="128.244873046875" y="318" text-anchor="start" font-weight="700" font-size="17.4" fill="#603C99">Сохранить все цели. Уточнить только существенные пробелы.</text>
+<rect x="778.0" y="232" width="370" height="107" rx="14" fill="#EAF3FC" stroke="#85B3DC" stroke-width="1.8"/>
+<text x="963" y="263" text-anchor="middle" font-weight="700" font-size="20.5" fill="#145993">connect-agent-instructions</text>
+<text x="963" y="292" text-anchor="middle" font-weight="400" font-size="18.5" fill="#2D495F">По запросу подключить каталог</text>
+<text x="963" y="316" text-anchor="middle" font-weight="400" font-size="18.5" fill="#2D495F">или проверить его загрузку.</text>
+<polyline points="778,284 737,284" fill="none" stroke="#145993" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6"/>
+<polygon points="737,284 748.00,289.72 748.00,278.28" fill="#145993"/>
+<polyline points="394,339 394,363" fill="none" stroke="#607C91" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="394,363 399.72,352.00 388.28,352.00" fill="#607C91"/>
+<rect x="52" y="364" width="1096" height="88" rx="14" fill="#132E45" stroke="none" stroke-width="1.8"/>
+<text x="600" y="399" text-anchor="middle" font-weight="700" font-size="24.5" fill="#FFFFFF">01    Владелец дал команду «Включи режим координатора»?</text>
+<text x="600" y="430" text-anchor="middle" font-weight="400" font-size="19.1" fill="#E8F2FF">Координатора можно подключить на любом этапе. Текущая фаза QUEST сохранится.</text>
+<polyline points="216,452 216,500" fill="none" stroke="#145993" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="216,500 221.72,489.00 210.28,489.00" fill="#145993"/>
+<polyline points="780,452 780,500" fill="none" stroke="#006453" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="780,500 785.72,489.00 774.28,489.00" fill="#006453"/>
+<rect x="185.2421875" y="459" width="61.515625" height="32" rx="14" fill="#EAF3FC" stroke="none" stroke-width="1.8"/>
+<text x="216" y="480.8" text-anchor="middle" font-weight="700" font-size="16" fill="#145993">Нет</text>
+<rect x="753.4765625" y="459" width="53.046875" height="32" rx="14" fill="#E7F6F0" stroke="none" stroke-width="1.8"/>
+<text x="780" y="480.8" text-anchor="middle" font-weight="700" font-size="16" fill="#006453">Да</text>
+<rect x="52.0" y="501" width="328" height="139" rx="14" fill="#EAF3FC" stroke="#85B3DC" stroke-width="1.8"/>
+<text x="216" y="535" text-anchor="middle" font-weight="700" font-size="23.5" fill="#145993">Одна сессия</text>
+<text x="216" y="566" text-anchor="middle" font-weight="400" font-size="19.1" fill="#2D495F">По умолчанию агент</text>
+<text x="216" y="591" text-anchor="middle" font-weight="400" font-size="19.1" fill="#2D495F">работает в текущем чате</text>
+<text x="216" y="616" text-anchor="middle" font-weight="400" font-size="19.1" fill="#2D495F">и сам ведёт задачу.</text>
+<rect x="412.0" y="501" width="736" height="139" rx="14" fill="#E7F6F0" stroke="#70BEAB" stroke-width="1.8"/>
+<text x="780" y="535" text-anchor="middle" font-weight="700" font-size="22.5" fill="#006453">coordinate-work  /  Текущий агент ведёт команду</text>
+<text x="780" y="566" text-anchor="middle" font-weight="400" font-size="18.8" fill="#2D495F">Владелец выбирает среду и участников. Координатор проверяет</text>
+<text x="780" y="591" text-anchor="middle" font-weight="400" font-size="18.8" fill="#2D495F">доступность и уточняет только то, что ещё не выбрано.</text>
+<text x="780" y="616" text-anchor="middle" font-weight="400" font-size="18.8" fill="#2D495F">Если нужна замена, её согласует владелец.</text>
+<polyline points="780,640 780,662" fill="none" stroke="#006453" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="589,662 971,662" fill="none" stroke="#006453" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="589,662 589,683" fill="none" stroke="#006453" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="589,683 594.72,672.00 583.28,672.00" fill="#006453"/>
+<polyline points="971,662 971,683" fill="none" stroke="#006453" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="971,683 976.72,672.00 965.28,672.00" fill="#006453"/>
+<circle cx="780" cy="662" r="4" fill="#006453"/>
+<rect x="412.0" y="684" width="354" height="130" rx="14" fill="#FFFFFF" stroke="#70BEAB" stroke-width="1.8"/>
+<text x="589" y="715" text-anchor="middle" font-weight="700" font-size="21" fill="#006453">Несколько агентов</text>
+<text x="589" y="744" text-anchor="middle" font-weight="400" font-size="18.1" fill="#2D495F">Например, один агент изучает</text>
+<text x="589" y="768" text-anchor="middle" font-weight="400" font-size="18.1" fill="#2D495F">предметную область, другой</text>
+<text x="589" y="792" text-anchor="middle" font-weight="400" font-size="18.1" fill="#2D495F">проверяет ограничения.</text>
+<rect x="794.0" y="684" width="354" height="130" rx="14" fill="#FFFFFF" stroke="#70BEAB" stroke-width="1.8"/>
+<text x="971" y="715" text-anchor="middle" font-weight="700" font-size="21" fill="#006453">Несколько сессий</text>
+<text x="971" y="744" text-anchor="middle" font-weight="400" font-size="18.1" fill="#2D495F">Один агент в разных сессиях.</text>
+<text x="971" y="768" text-anchor="middle" font-weight="400" font-size="18.1" fill="#2D495F">У каждой своё поручение,</text>
+<text x="971" y="792" text-anchor="middle" font-weight="400" font-size="18.1" fill="#2D495F">контекст и роль.</text>
+<polyline points="589,814 589,836" fill="none" stroke="#006453" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="971,814 971,836" fill="none" stroke="#006453" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="589,836 971,836" fill="none" stroke="#006453" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="780" cy="836" r="4" fill="#006453"/>
+<polyline points="780,836 780,856" fill="none" stroke="#006453" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="780,856 785.72,845.00 774.28,845.00" fill="#006453"/>
+<polyline points="216,640 216,856" fill="none" stroke="#145993" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="216,856 221.72,845.00 210.28,845.00" fill="#145993"/>
+<rect x="76" y="698" width="280" height="104" rx="8" fill="#F5F8FA" stroke="none" stroke-width="1.8"/>
+<text x="216" y="721" text-anchor="middle" font-weight="400" font-size="17.6" fill="#145993">Для разовой передачи</text>
+<text x="216" y="744" text-anchor="middle" font-weight="400" font-size="17.6" fill="#145993">достаточно agent-handoff.</text>
+<text x="216" y="767" text-anchor="middle" font-weight="400" font-size="17.6" fill="#145993">Создавать команду</text>
+<text x="216" y="790" text-anchor="middle" font-weight="400" font-size="17.6" fill="#145993">необязательно.</text>
+<rect x="52.0" y="857" width="328" height="145" rx="14" fill="#EAF3FC" stroke="#85B3DC" stroke-width="1.8"/>
+<text x="216" y="891" text-anchor="middle" font-weight="700" font-size="20" fill="#145993">Самостоятельная работа</text>
+<text x="216" y="922" text-anchor="middle" font-weight="400" font-size="18.6" fill="#2D495F">Агент выбирает способ</text>
+<text x="216" y="947" text-anchor="middle" font-weight="400" font-size="18.6" fill="#2D495F">проверки результата по цели,</text>
+<text x="216" y="972" text-anchor="middle" font-weight="400" font-size="18.6" fill="#2D495F">риску и типу задачи.</text>
+<rect x="412.0" y="857" width="736" height="145" rx="14" fill="#E7F6F0" stroke="#70BEAB" stroke-width="1.8"/>
+<text x="780" y="891" text-anchor="middle" font-weight="700" font-size="22" fill="#006453">agent-handoff  /  Распределение работы</text>
+<text x="780" y="923" text-anchor="middle" font-weight="400" font-size="18.7" fill="#2D495F">Координатор фиксирует исходную версию, роли и зависимости.</text>
+<text x="780" y="949" text-anchor="middle" font-weight="400" font-size="18.7" fill="#2D495F">Каждый получает ID, номер попытки, границы, фазу и критерии.</text>
+<text x="780" y="975" text-anchor="middle" font-weight="400" font-size="18.7" fill="#2D495F">Можно сочетать разных агентов и несколько сессий одного агента.</text>
+<polyline points="216,1002 216,1027" fill="none" stroke="#607C91" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="780,1002 780,1027" fill="none" stroke="#607C91" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="216,1027 780,1027" fill="none" stroke="#607C91" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="600" cy="1027" r="4" fill="#607C91"/>
+<polyline points="600,1027 600,1050" fill="none" stroke="#607C91" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="600,1050 605.72,1039.00 594.28,1039.00" fill="#607C91"/>
+<rect x="52" y="1051" width="1096" height="83" rx="14" fill="#132E45" stroke="none" stroke-width="1.8"/>
+<text x="600" y="1085" text-anchor="middle" font-weight="700" font-size="25.5" fill="#FFFFFF">02    Какой результат нужен?</text>
+<text x="600" y="1115" text-anchor="middle" font-weight="400" font-size="19" fill="#E4F3FF">Все три маршрута доступны и одному агенту, и команде. Поручения зависят от текущей фазы.</text>
+<polyline points="600,1134 600,1157" fill="none" stroke="#607C91" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="225,1157 975,1157" fill="none" stroke="#607C91" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="225,1157 225,1179" fill="none" stroke="#607C91" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="225,1179 230.72,1168.00 219.28,1168.00" fill="#607C91"/>
+<polyline points="600,1157 600,1179" fill="none" stroke="#607C91" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="600,1179 605.72,1168.00 594.28,1168.00" fill="#607C91"/>
+<polyline points="975,1157 975,1179" fill="none" stroke="#607C91" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="975,1179 980.72,1168.00 969.28,1168.00" fill="#607C91"/>
+<circle cx="600" cy="1157" r="4" fill="#607C91"/>
+<rect x="52.0" y="1180" width="346" height="208" rx="14" fill="#FFFFFF" stroke="#70BEAB" stroke-width="1.8"/>
+<text x="225" y="1214" text-anchor="middle" font-weight="700" font-size="22.4" fill="#006453">Исследование</text>
+<text x="225" y="1246" text-anchor="middle" font-weight="400" font-size="18.4" fill="#2D495F">Изучить источники без правок.</text>
+<text x="225" y="1271" text-anchor="middle" font-weight="400" font-size="18.4" fill="#2D495F">В команде А собирает данные,</text>
+<text x="225" y="1296" text-anchor="middle" font-weight="400" font-size="18.4" fill="#2D495F">Б проверяет выводы.</text>
+<rect x="427.0" y="1180" width="346" height="208" rx="14" fill="#FFFFFF" stroke="#70BEAB" stroke-width="1.8"/>
+<text x="600" y="1214" text-anchor="middle" font-weight="700" font-size="22.4" fill="#006453">Рабочие материалы</text>
+<text x="600" y="1246" text-anchor="middle" font-weight="400" font-size="18.4" fill="#2D495F">По действующему процессу.</text>
+<text x="600" y="1271" text-anchor="middle" font-weight="400" font-size="18.4" fill="#2D495F">Например, в STORM А готовит</text>
+<text x="600" y="1296" text-anchor="middle" font-weight="400" font-size="18.4" fill="#2D495F">истории, Б сверяет сценарии.</text>
+<rect x="802.0" y="1180" width="346" height="208" rx="14" fill="#FFFFFF" stroke="#D8A05B" stroke-width="1.8"/>
+<text x="975" y="1214" text-anchor="middle" font-weight="700" font-size="22.4" fill="#8D450F">Изменения проекта</text>
+<text x="975" y="1246" text-anchor="middle" font-weight="400" font-size="18.4" fill="#2D495F">Код, тесты, аннотации тестов,</text>
+<text x="975" y="1271" text-anchor="middle" font-weight="400" font-size="18.4" fill="#2D495F">инфраструктура, правила</text>
+<text x="975" y="1296" text-anchor="middle" font-weight="400" font-size="18.4" fill="#2D495F">или канонические документы.</text>
+<circle cx="103.698486328125" cy="1324.5" r="10" fill="#603C99"/>
+<polyline points="98.698486328125,1324.5 108.698486328125,1324.5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="103.698486328125,1319.5 103.698486328125,1329.5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text textLength="234.6" lengthAdjust="spacingAndGlyphs" x="121.698486328125" y="1331" text-anchor="start" font-weight="700" font-size="16.9" fill="#603C99">Отделить факты от гипотез</text>
+<circle cx="471.7957275390625" cy="1324.5" r="10" fill="#603C99"/>
+<polyline points="466.7957275390625,1324.5 476.7957275390625,1324.5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="471.7957275390625,1319.5 471.7957275390625,1329.5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text textLength="248.4" lengthAdjust="spacingAndGlyphs" x="489.7957275390625" y="1331" text-anchor="start" font-weight="700" font-size="16.9" fill="#603C99">Связать историю и критерий</text>
+<text x="975" y="1331" text-anchor="middle" font-weight="700" font-size="17.8" fill="#8D450F">Для такой задачи</text>
+<rect x="134.47763671875" y="1345" width="181.0447265625" height="32" rx="14" fill="#E7F6F0" stroke="none" stroke-width="1.8"/>
+<text x="225" y="1366.8" text-anchor="middle" font-weight="700" font-size="17.2" fill="#006453">Отчёт без SPEC</text>
+<rect x="481.2546875" y="1345" width="237.490625" height="32" rx="14" fill="#E7F6F0" stroke="none" stroke-width="1.8"/>
+<text x="600" y="1366.8" text-anchor="middle" font-weight="700" font-size="17.2" fill="#006453">Материалы без SPEC</text>
+<rect x="874.8740234375" y="1345" width="200.251953125" height="32" rx="14" fill="#FFF3DA" stroke="none" stroke-width="1.8"/>
+<text x="975" y="1366.8" text-anchor="middle" font-weight="700" font-size="17.2" fill="#8D450F">Требуется QUEST</text>
+<polyline points="225,1388 225,1408" fill="none" stroke="#B86113" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 6"/>
+<polyline points="600,1388 600,1408" fill="none" stroke="#B86113" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 6"/>
+<polyline points="225,1408 600,1408 600,1426" fill="none" stroke="#B86113" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 6"/>
+<polygon points="600,1426 605.72,1415.00 594.28,1415.00" fill="#B86113"/>
+<rect x="88" y="1427" width="662" height="45" rx="10" fill="#FFFFFF" stroke="#D8A05B" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="419" y="1456" text-anchor="middle" font-weight="700" font-size="19.5" fill="#8D450F">Только если поручено внести изменения в проект</text>
+<polyline points="750,1450 975,1450" fill="none" stroke="#B86113" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6"/>
+<polygon points="975,1450 964.00,1444.28 964.00,1455.72" fill="#B86113"/>
+<polyline points="975,1388 975,1492" fill="none" stroke="#B86113" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="975,1492 980.72,1481.00 969.28,1481.00" fill="#B86113"/>
+<circle cx="975" cy="1450" r="4" fill="#B86113"/>
+<rect x="52" y="1493" width="1096" height="111" rx="14" fill="#FFF3DA" stroke="#D8A05B" stroke-width="1.8"/>
+<text x="600" y="1529" text-anchor="middle" font-weight="700" font-size="25" fill="#8D450F">03    QUEST начинается с подготовки SPEC</text>
+<text x="600" y="1561" text-anchor="middle" font-weight="400" font-size="18.65" fill="#2D495F">Короткая форма подходит для локальной обратимой задачи при соблюдении всех условий низкого риска.</text>
+<text x="600" y="1587" text-anchor="middle" font-weight="400" font-size="18.65" fill="#2D495F">Если риск неизвестен или хотя бы одно условие не выполнено, нужна расширенная SPEC.</text>
+<polyline points="216,1604 216,1629" fill="none" stroke="#145993" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="216,1629 221.72,1618.00 210.28,1618.00" fill="#145993"/>
+<polyline points="780,1604 780,1629" fill="none" stroke="#006453" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="780,1629 785.72,1618.00 774.28,1618.00" fill="#006453"/>
+<rect x="52.0" y="1630" width="328" height="128" rx="14" fill="#EAF3FC" stroke="#85B3DC" stroke-width="1.8"/>
+<text x="216" y="1662" text-anchor="middle" font-weight="700" font-size="21" fill="#145993">Агент готовит SPEC</text>
+<text x="216" y="1691" text-anchor="middle" font-weight="400" font-size="18.9" fill="#2D495F">Описывает результат,</text>
+<text x="216" y="1715" text-anchor="middle" font-weight="400" font-size="18.9" fill="#2D495F">границы, критерии</text>
+<text x="216" y="1739" text-anchor="middle" font-weight="400" font-size="18.9" fill="#2D495F">и способ проверки.</text>
+<rect x="412.0" y="1630" width="736" height="128" rx="14" fill="#E7F6F0" stroke="#70BEAB" stroke-width="1.8"/>
+<text x="780" y="1662" text-anchor="middle" font-weight="700" font-size="22" fill="#006453">Координатор собирает одну SPEC</text>
+<text x="780" y="1691" text-anchor="middle" font-weight="400" font-size="18.7" fill="#2D495F">Участник А изучает ограничения, Б определяет проверки.</text>
+<text x="780" y="1715" text-anchor="middle" font-weight="400" font-size="18.7" fill="#2D495F">Команда согласует общие контракты и владельцев файлов.</text>
+<text x="780" y="1739" text-anchor="middle" font-weight="400" font-size="18.7" fill="#2D495F">До подтверждения доступны анализ и планирование.</text>
+<polyline points="216,1758 216,1779" fill="none" stroke="#607C91" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="780,1758 780,1779" fill="none" stroke="#607C91" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="216,1779 780,1779" fill="none" stroke="#607C91" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="600" cy="1779" r="4" fill="#607C91"/>
+<polyline points="600,1779 600,1799" fill="none" stroke="#607C91" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="600,1799 605.72,1788.00 594.28,1788.00" fill="#607C91"/>
+<rect x="79" y="1800" width="1042" height="106" rx="14" fill="#FFFFFF" stroke="#C2D2DF" stroke-width="1.8"/>
+<text x="600" y="1834" text-anchor="middle" font-weight="700" font-size="23" fill="#132E45">Ревью SPEC в обоих режимах</text>
+<text x="600" y="1863" text-anchor="middle" font-weight="400" font-size="19.2" fill="#2D495F">Исправить замечания и уточнить у владельца решения, которые блокируют работу.</text>
+<circle cx="162.34220703125004" cy="1884.5" r="10" fill="#603C99"/>
+<polyline points="157.34220703125004,1884.5 167.34220703125004,1884.5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="162.34220703125004,1879.5 162.34220703125004,1889.5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text textLength="867.3" lengthAdjust="spacingAndGlyphs" x="180.34220703125004" y="1891" text-anchor="start" font-weight="700" font-size="17.73" fill="#603C99">При существенном риске проверить контрпример, простой вариант и сохраняемое поведение.</text>
+<polyline points="600,1906 600,1929" fill="none" stroke="#B86113" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="600,1929 605.72,1918.00 594.28,1918.00" fill="#B86113"/>
+<rect x="79" y="1930" width="1042" height="88" rx="14" fill="#87410C" stroke="none" stroke-width="1.8"/>
+<text x="600" y="1966" text-anchor="middle" font-weight="700" font-size="26.6" fill="#FFFFFF">Владелец говорит «Спеку подтверждаю»</text>
+<text x="600" y="1997" text-anchor="middle" font-weight="400" font-size="18.7" fill="#FFF6DF">Новый переход из SPEC в EXEC требует подтверждения и для короткой, и для расширенной формы.</text>
+<polyline points="600,2018 600,2077" fill="none" stroke="#607C91" stroke-width="2.65" stroke-linecap="round"/>
+<circle cx="600" cy="2041" r="4.5" fill="#607C91"/>
+<g transform="translate(0 46)">
+<polyline points="600,2031 235,2031" fill="none" stroke="#607C91" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="600,2031 770,2031" fill="none" stroke="#607C91" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="600" cy="2031" r="4" fill="#607C91"/>
+<polyline points="235,2031 235,2046" fill="none" stroke="#145993" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="235,2046 240.72,2035.00 229.28,2035.00" fill="#145993"/>
+<polyline points="770,2031 770,2046" fill="none" stroke="#006453" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="770,2046 775.72,2035.00 764.28,2035.00" fill="#006453"/>
+<rect x="79.0" y="2047" width="312" height="122" rx="14" fill="#EAF3FC" stroke="#85B3DC" stroke-width="1.8"/>
+<text x="235" y="2077" text-anchor="middle" font-weight="700" font-size="20.5" fill="#145993">EXEC  /  Одна сессия</text>
+<text x="235" y="2105" text-anchor="middle" font-weight="400" font-size="17.9" fill="#2D495F">Агент вносит правки</text>
+<text x="235" y="2128" text-anchor="middle" font-weight="400" font-size="17.9" fill="#2D495F">в согласованных границах</text>
+<text x="235" y="2151" text-anchor="middle" font-weight="400" font-size="17.9" fill="#2D495F">и проверяет результат.</text>
+<rect x="419.0" y="2047" width="702" height="122" rx="14" fill="#E7F6F0" stroke="#70BEAB" stroke-width="1.8"/>
+<text x="770" y="2077" text-anchor="middle" font-weight="700" font-size="21.7" fill="#006453">EXEC  /  Пример распределения работы</text>
+<text x="770" y="2105" text-anchor="middle" font-weight="400" font-size="18.35" fill="#2D495F">Независимые части можно вести параллельно. Общие файлы</text>
+<text x="770" y="2128" text-anchor="middle" font-weight="400" font-size="18.35" fill="#2D495F">меняет один автор. Orca может доставлять задания напрямую,</text>
+<text x="770" y="2151" text-anchor="middle" font-weight="400" font-size="18.35" fill="#2D495F">в отдельных чатах владелец переносит поручения и ответы.</text>
+<polyline points="770,2169 770,2189" fill="none" stroke="#006453" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="587,2189 953,2189" fill="none" stroke="#006453" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="587,2189 587,2208" fill="none" stroke="#006453" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="587,2208 592.72,2197.00 581.28,2197.00" fill="#006453"/>
+<polyline points="953,2189 953,2208" fill="none" stroke="#006453" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="953,2208 958.72,2197.00 947.28,2197.00" fill="#006453"/>
+<circle cx="770" cy="2189" r="4" fill="#006453"/>
+<rect x="419.0" y="2209" width="336" height="86" rx="14" fill="#FFFFFF" stroke="#70BEAB" stroke-width="1.8"/>
+<text x="587" y="2241" text-anchor="middle" font-weight="700" font-size="20.3" fill="#006453">А  /  Интерфейс</text>
+<text x="587" y="2271" text-anchor="middle" font-weight="400" font-size="17.8" fill="#2D495F">Вернуть правки и версию.</text>
+<rect x="785.0" y="2209" width="336" height="86" rx="14" fill="#FFFFFF" stroke="#70BEAB" stroke-width="1.8"/>
+<text x="953" y="2241" text-anchor="middle" font-weight="700" font-size="20.3" fill="#006453">Б  /  API</text>
+<text x="953" y="2271" text-anchor="middle" font-weight="400" font-size="17.8" fill="#2D495F">Вернуть контракт и версию.</text>
+<polyline points="587,2295 587,2313" fill="none" stroke="#006453" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="953,2295 953,2313" fill="none" stroke="#006453" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="587,2313 953,2313" fill="none" stroke="#006453" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="770" cy="2313" r="4" fill="#006453"/>
+<polyline points="770,2313 770,2331" fill="none" stroke="#006453" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="770,2331 775.72,2320.00 764.28,2320.00" fill="#006453"/>
+<rect x="419.0" y="2332" width="702" height="126" rx="14" fill="#E7F6F0" stroke="#70BEAB" stroke-width="1.8"/>
+<text x="770" y="2364" text-anchor="middle" font-weight="700" font-size="21.8" fill="#006453">Координатор объединяет результат</text>
+<text x="770" y="2393" text-anchor="middle" font-weight="400" font-size="18.4" fill="#2D495F">Для кода А проверяет Б, Б проверяет А. Ревью, обязательные</text>
+<text x="770" y="2417" text-anchor="middle" font-weight="400" font-size="18.4" fill="#2D495F">тесты и проверку стыков проводят на одной итоговой версии.</text>
+<text x="770" y="2441" text-anchor="middle" font-weight="400" font-size="18.4" fill="#2D495F">Для материалов проверяют предметный сценарий.</text>
+<polyline points="235,2169 235,2331" fill="none" stroke="#145993" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="235,2331 240.72,2320.00 229.28,2320.00" fill="#145993"/>
+<rect x="79.0" y="2332" width="312" height="126" rx="14" fill="#EAF3FC" stroke="#85B3DC" stroke-width="1.8"/>
+<text x="235" y="2364" text-anchor="middle" font-weight="700" font-size="20.7" fill="#145993">Проверка результата</text>
+<text x="235" y="2393" text-anchor="middle" font-weight="400" font-size="18" fill="#2D495F">Агент сверяет решение</text>
+<text x="235" y="2417" text-anchor="middle" font-weight="400" font-size="18" fill="#2D495F">с целью, проводит ревью</text>
+<text x="235" y="2441" text-anchor="middle" font-weight="400" font-size="18" fill="#2D495F">и нужные проверки.</text>
+<polyline points="235,2458 235,2479" fill="none" stroke="#607C91" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="770,2458 770,2479" fill="none" stroke="#607C91" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="235,2479 770,2479" fill="none" stroke="#607C91" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="600" cy="2479" r="4" fill="#607C91"/>
+<polyline points="600,2479 600,2498" fill="none" stroke="#607C91" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="600,2498 605.72,2487.00 594.28,2487.00" fill="#607C91"/>
+<rect x="79" y="2499" width="1042" height="98" rx="14" fill="#FFFFFF" stroke="#C2D2DF" stroke-width="1.8"/>
+<text x="600" y="2530" text-anchor="middle" font-weight="700" font-size="22.5" fill="#132E45">Ревью EXEC и приёмка по исходной цели</text>
+<text x="600" y="2558" text-anchor="middle" font-weight="400" font-size="17.7" fill="#2D495F">При большом объёме или риске привлечь к обеим фазам независимого рецензента, если он доступен.</text>
+<circle cx="242.38549804687494" cy="2577.5" r="10" fill="#603C99"/>
+<polyline points="237.38549804687494,2577.5 247.38549804687494,2577.5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="242.38549804687494,2572.5 242.38549804687494,2582.5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text textLength="707.2" lengthAdjust="spacingAndGlyphs" x="260.38549804687494" y="2584" text-anchor="start" font-weight="700" font-size="17.5" fill="#603C99">Вердикт по каждому критерию — подтверждён, опровергнут или не проверен.</text>
+<polyline points="600,2597 600,2614" fill="none" stroke="#607C91" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="240,2614 960,2614" fill="none" stroke="#607C91" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="240,2614 240,2630" fill="none" stroke="#607C91" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="240,2630 245.72,2619.00 234.28,2619.00" fill="#607C91"/>
+<polyline points="600,2614 600,2630" fill="none" stroke="#607C91" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="600,2630 605.72,2619.00 594.28,2619.00" fill="#607C91"/>
+<polyline points="960,2614 960,2630" fill="none" stroke="#607C91" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="960,2630 965.72,2619.00 954.28,2619.00" fill="#607C91"/>
+<circle cx="600" cy="2614" r="4" fill="#607C91"/>
+<rect x="79.0" y="2631" width="322" height="92" rx="14" fill="#FBECEF" stroke="#DFADB1" stroke-width="1.8"/>
+<text x="240" y="2658" text-anchor="middle" font-weight="700" font-size="20.3" fill="#953E45">NEEDS-FIX</text>
+<text x="240" y="2684" text-anchor="middle" font-weight="400" font-size="16.9" fill="#2D495F">Вернуть автору и повторить</text>
+<text x="240" y="2706" text-anchor="middle" font-weight="400" font-size="16.9" fill="#2D495F">затронутые проверки.</text>
+<rect x="439.0" y="2631" width="322" height="92" rx="14" fill="#E7F6F0" stroke="#70BEAB" stroke-width="1.8"/>
+<text x="600" y="2658" text-anchor="middle" font-weight="700" font-size="20.3" fill="#006453">PASS</text>
+<text x="600" y="2684" text-anchor="middle" font-weight="400" font-size="16.9" fill="#2D495F">Цель и проверки подтверждены.</text>
+<text x="600" y="2706" text-anchor="middle" font-weight="400" font-size="16.9" fill="#2D495F">Передать результат владельцу.</text>
+<rect x="799.0" y="2631" width="322" height="92" rx="14" fill="#FFF3DA" stroke="#D8A05B" stroke-width="1.8"/>
+<text x="960" y="2658" text-anchor="middle" font-weight="700" font-size="20.3" fill="#8D450F">ASK-HUMAN</text>
+<text x="960" y="2684" text-anchor="middle" font-weight="400" font-size="16.9" fill="#2D495F">Уточнить решение. При прежних</text>
+<text x="960" y="2706" text-anchor="middle" font-weight="400" font-size="16.9" fill="#2D495F">границах продолжить этап.</text>
+<polyline points="79,2677 40,2677 40,1995 594,1995" fill="none" stroke="#953E45" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 5"/>
+<polygon points="594,1995 583,1989.28 583,2000.72" fill="#953E45"/>
+<g transform="translate(40 2388) rotate(-90)"><rect x="-185" y="-12" width="370" height="24" fill="#F5F8FA"/><text x="0" y="5.5" text-anchor="middle" font-size="16" font-weight="700" fill="#953E45">Исправление в выбранном составе</text></g>
+<polyline points="1121,2677 1171,2677 1171,1502 1149,1502" fill="none" stroke="#B86113" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 5"/>
+<polygon points="1149,1502 1160.00,1507.72 1160.00,1496.28" fill="#B86113"/>
+<g transform="translate(1171 2158) rotate(-90)"><rect x="-233.26171875" y="-12" width="466.5234375" height="24" fill="#F5F8FA"/><text x="0" y="5.5" text-anchor="middle" font-size="16" font-weight="700" fill="#8D450F">Существенно изменились цель, объём или риск</text></g>
+<polyline points="52,2731 1148,2731" fill="none" stroke="#C2D2DF" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="53" y="2759" text-anchor="start" font-weight="700" font-size="15.5" fill="#435F72">Agents.md    /    Правила работы с агентами</text>
+<text x="1147" y="2759" text-anchor="end" font-weight="700" font-size="15.5" fill="#435F72">Решения и проверки</text>
+</g>
 </svg>
