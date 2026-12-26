@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="2370" viewBox="0 0 1200 2370" role="img" aria-labelledby="title desc" xml:lang="ru">
+<title id="title">Командная работа. Поручения, проверка и возврат</title>
+<desc id="desc">Владелец выбирает среду и состав команды. Координатор выдаёт поручения с номерами попыток. На примере интерфейса и API показаны планирование, подтверждение SPEC и работа двух исполнителей. Участники проверяют чужие изменения на общей версии. При недоставке сохраняется номер попытки, при переназначении он увеличивается.</desc>
+<style>text{font-family:Inter,Arial,"Liberation Sans",sans-serif}</style>
+<rect x="0" y="0" width="1200" height="2370" rx="0" fill="#F5F8FA" stroke="none" stroke-width="1.8"/>
+<text x="53" y="41" text-anchor="start" font-weight="700" font-size="16.5" fill="#145993">AGENTS.MD     /     СХЕМА РАБОТЫ</text>
+<text x="1147" y="41" text-anchor="end" font-weight="700" font-size="16.5" fill="#435F72">КОМАНДНЫЙ МАРШРУТ     /     02</text>
+<text x="50" y="100" text-anchor="start" font-weight="700" font-size="44" fill="#132E45">Как координатор ведёт команду</text>
+<text x="53" y="139" text-anchor="start" font-weight="400" font-size="21" fill="#2D495F">А и Б — разные агенты или две сессии одного агента. Способ передачи зависит от среды.</text>
+<rect x="53" y="172" width="1094" height="95" rx="14" fill="#132E45" stroke="none" stroke-width="1.8"/>
+<text x="600" y="210" text-anchor="middle" font-weight="700" font-size="26" fill="#FFFFFF">01    «Включи режим координатора»</text>
+<text x="600" y="243" text-anchor="middle" font-weight="400" font-size="20" fill="#DCEAF5">Текущий агент фиксирует цель и фазу. Если среда ещё не выбрана, уточняет её у владельца.</text>
+<polyline points="600,267 600,289" fill="none" stroke="#607C91" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="317,289 883,289" fill="none" stroke="#607C91" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="317,289 317,311" fill="none" stroke="#607C91" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="317,311 322.72,300.00 311.28,300.00" fill="#607C91"/>
+<polyline points="883,289 883,311" fill="none" stroke="#607C91" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="883,311 888.72,300.00 877.28,300.00" fill="#607C91"/>
+<circle cx="600" cy="289" r="4" fill="#607C91"/>
+<rect x="53.0" y="312" width="528" height="146" rx="14" fill="#E7F6F0" stroke="#70BEAB" stroke-width="1.8"/>
+<text x="317" y="342" text-anchor="middle" font-weight="700" font-size="22" fill="#006453">Orca  /  Прямая передача</text>
+<text x="317" y="370" text-anchor="middle" font-weight="400" font-size="18.35" fill="#2D495F">Сверить типы агентов и активные сессии,</text>
+<text x="317" y="393" text-anchor="middle" font-weight="400" font-size="18.35" fill="#2D495F">права и доступность. Отправить поручение</text>
+<text x="317" y="416" text-anchor="middle" font-weight="400" font-size="18.35" fill="#2D495F">и запустить исполнителя можно, только если</text>
+<text x="317" y="439" text-anchor="middle" font-weight="400" font-size="18.35" fill="#2D495F">владелец разрешил соответствующие действия.</text>
+<rect x="619.0" y="312" width="528" height="146" rx="14" fill="#EAF3FC" stroke="#85B3DC" stroke-width="1.8"/>
+<text x="883" y="342" text-anchor="middle" font-weight="700" font-size="21.6" fill="#145993">Отдельные чаты  /  Ручная передача</text>
+<text x="883" y="370" text-anchor="middle" font-weight="400" font-size="18.35" fill="#2D495F">Координатор готовит текст. Владелец переносит</text>
+<text x="883" y="393" text-anchor="middle" font-weight="400" font-size="18.35" fill="#2D495F">его в выбранный чат и возвращает ответ.</text>
+<text x="883" y="416" text-anchor="middle" font-weight="400" font-size="18.35" fill="#2D495F">Если списка сессий нет, доступность уточняют</text>
+<text x="883" y="439" text-anchor="middle" font-weight="400" font-size="18.35" fill="#2D495F">у владельца. Участие подтверждает ответ.</text>
+<polyline points="317,458 317,477" fill="none" stroke="#607C91" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="883,458 883,477" fill="none" stroke="#607C91" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="317,477 883,477" fill="none" stroke="#607C91" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="452" cy="477" r="4" fill="#607C91"/>
+<polyline points="452,477 452,495" fill="none" stroke="#607C91" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="452,495 457.72,484.00 446.28,484.00" fill="#607C91"/>
+<rect x="53.0" y="496" width="714" height="100" rx="14" fill="#FFFFFF" stroke="#C2D2DF" stroke-width="1.8"/>
+<text x="410" y="526" text-anchor="middle" font-weight="700" font-size="22.6" fill="#132E45">Владелец выбрал доступный состав?</text>
+<text x="410" y="556" text-anchor="middle" font-weight="400" font-size="18.8" fill="#2D495F">Если да, распределить независимые части и назначить</text>
+<text x="410" y="580" text-anchor="middle" font-weight="400" font-size="18.8" fill="#2D495F">одного ответственного за каждый общий файл.</text>
+<rect x="837.0" y="496" width="310" height="100" rx="14" fill="#FFF3DA" stroke="#D8A05B" stroke-width="1.8"/>
+<text x="992" y="526" text-anchor="middle" font-weight="700" font-size="18.8" fill="#8D450F">Нет  /  Уточнить выбор</text>
+<text x="992" y="555" text-anchor="middle" font-weight="400" font-size="16.9" fill="#2D495F">Согласовать состав или</text>
+<text x="992" y="579" text-anchor="middle" font-weight="400" font-size="16.9" fill="#2D495F">замену. Затем сверить снова.</text>
+<polyline points="767,532 836,532" fill="none" stroke="#B86113" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="836,532 825.00,526.28 825.00,537.72" fill="#B86113"/>
+<polyline points="837,567 768,567" fill="none" stroke="#B86113" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="768,567 779.00,572.72 779.00,561.28" fill="#B86113"/>
+<polyline points="410,596 410,632" fill="none" stroke="#006453" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="410,632 415.72,621.00 404.28,621.00" fill="#006453"/>
+<rect x="427" y="598" width="52.57724609375" height="32" rx="14" fill="#E7F6F0" stroke="none" stroke-width="1.8"/>
+<text x="453.29" y="619.8" text-anchor="middle" font-weight="700" font-size="15.7" fill="#006453">Да</text>
+<rect x="53" y="633" width="1094" height="102" rx="14" fill="#E7F6F0" stroke="#70BEAB" stroke-width="1.8"/>
+<text x="600" y="665" text-anchor="middle" font-weight="700" font-size="23" fill="#006453">agent-handoff  /  Что получает каждый исполнитель</text>
+<text x="600" y="694" text-anchor="middle" font-weight="400" font-size="18.8" fill="#2D495F">Цель, ID и номер попытки, разрешённые действия, исходная версия, зависимости и критерии.</text>
+<text x="600" y="719" text-anchor="middle" font-weight="400" font-size="18.8" fill="#2D495F">В ответе — те же ID и попытка, версия результата, выполненные проверки и открытые вопросы.</text>
+<text x="54" y="788" text-anchor="start" font-weight="700" font-size="27" fill="#132E45">02    Пример работы двух участников в QUEST</text>
+<text x="55" y="820" text-anchor="start" font-weight="400" font-size="19.7" fill="#2D495F">Читать сверху вниз. В записи «UI-03 · 1» слева указан ID поручения, справа — номер попытки.</text>
+<rect x="41.0" y="847" width="242" height="78" rx="14" fill="#FFF3DA" stroke="#D8A05B" stroke-width="1.8"/>
+<text x="162" y="877" text-anchor="middle" font-weight="700" font-size="20.4" fill="#8D450F">Владелец</text>
+<text x="162" y="903" text-anchor="middle" font-weight="400" font-size="17" fill="#2D495F">Цель и решения</text>
+<polyline points="162,925 162,1817" fill="none" stroke="#D8A05B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 6"/>
+<rect x="329.0" y="847" width="242" height="78" rx="14" fill="#E5EEF5" stroke="#C2D2DF" stroke-width="1.8"/>
+<text x="450" y="877" text-anchor="middle" font-weight="700" font-size="20.4" fill="#132E45">Координатор</text>
+<text x="450" y="903" text-anchor="middle" font-weight="400" font-size="17" fill="#2D495F">Поручения и приёмка</text>
+<polyline points="450,925 450,1817" fill="none" stroke="#C2D2DF" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 6"/>
+<rect x="625.0" y="847" width="242" height="78" rx="14" fill="#E7F6F0" stroke="#70BEAB" stroke-width="1.8"/>
+<text x="746" y="877" text-anchor="middle" font-weight="700" font-size="20.4" fill="#006453">А  /  Интерфейс</text>
+<text x="746" y="903" text-anchor="middle" font-weight="400" font-size="17" fill="#2D495F">Агент или сессия А</text>
+<polyline points="746,925 746,1817" fill="none" stroke="#70BEAB" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 6"/>
+<rect x="917.0" y="847" width="242" height="78" rx="14" fill="#EAF3FC" stroke="#85B3DC" stroke-width="1.8"/>
+<text x="1038" y="877" text-anchor="middle" font-weight="700" font-size="20.4" fill="#145993">Б  /  API</text>
+<text x="1038" y="903" text-anchor="middle" font-weight="400" font-size="17" fill="#2D495F">Агент или сессия Б</text>
+<polyline points="1038,925 1038,1817" fill="none" stroke="#85B3DC" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 6"/>
+<rect x="53" y="944" width="1094" height="43" rx="9" fill="#FFF3DA" stroke="none" stroke-width="1.8"/>
+<text x="600.0" y="972" text-anchor="middle" font-weight="700" font-size="19.2" fill="#8D450F">SPEC    /    Команда готовит план. Правки кода пока не разрешены.</text>
+<polyline points="450,1033 746,1033" fill="none" stroke="#006453" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="746,1033 735.00,1027.28 735.00,1038.72" fill="#006453"/>
+<circle cx="450" cy="1033" r="4.1" fill="#006453"/>
+<rect x="490.72626953125" y="1005" width="214.5474609375" height="23" rx="4" fill="#F5F8FA" stroke="none" stroke-width="1.8"/>
+<text x="598.0" y="1023" text-anchor="middle" font-weight="700" font-size="17.7" fill="#006453">UI-01 · 1   Сценарии</text>
+<polyline points="450,1078 1038,1078" fill="none" stroke="#145993" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1038,1078 1027.00,1072.28 1027.00,1083.72" fill="#145993"/>
+<circle cx="450" cy="1078" r="4.1" fill="#145993"/>
+<rect x="590.1038818359375" y="1050" width="307.792236328125" height="23" rx="4" fill="#F5F8FA" stroke="none" stroke-width="1.8"/>
+<text x="744.0" y="1068" text-anchor="middle" font-weight="700" font-size="17.7" fill="#145993">API-02 · 1   Контракт и риски</text>
+<polyline points="746,1123 450,1123" fill="none" stroke="#006453" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6"/>
+<polygon points="450,1123 461.00,1128.72 461.00,1117.28" fill="#006453"/>
+<circle cx="746" cy="1123" r="4.1" fill="#006453"/>
+<rect x="490.72626953125" y="1095" width="214.5474609375" height="23" rx="4" fill="#F5F8FA" stroke="none" stroke-width="1.8"/>
+<text x="598.0" y="1113" text-anchor="middle" font-weight="700" font-size="17.7" fill="#006453">UI-01 · 1   Сценарии</text>
+<polyline points="1038,1168 450,1168" fill="none" stroke="#145993" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6"/>
+<polygon points="450,1168 461.00,1173.72 461.00,1162.28" fill="#145993"/>
+<circle cx="1038" cy="1168" r="4.1" fill="#145993"/>
+<rect x="529.9515380859375" y="1140" width="428.096923828125" height="23" rx="4" fill="#F5F8FA" stroke="none" stroke-width="1.8"/>
+<text x="744.0" y="1158" text-anchor="middle" font-weight="700" font-size="17.7" fill="#145993">API-02 · 1   Условия API и план проверок</text>
+<polyline points="450,1213 162,1213" fill="none" stroke="#607C91" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6"/>
+<polygon points="162,1213 173.00,1218.72 173.00,1207.28" fill="#607C91"/>
+<circle cx="450" cy="1213" r="4.1" fill="#607C91"/>
+<rect x="206.374951171875" y="1185" width="199.25009765625" height="23" rx="4" fill="#F5F8FA" stroke="none" stroke-width="1.8"/>
+<text x="306.0" y="1203" text-anchor="middle" font-weight="700" font-size="17.7" fill="#607C91">SPEC после ревью</text>
+<polyline points="162,1258 450,1258" fill="none" stroke="#8D450F" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="450,1258 439.00,1252.28 439.00,1263.72" fill="#8D450F"/>
+<circle cx="162" cy="1258" r="4.1" fill="#8D450F"/>
+<rect x="182.158447265625" y="1230" width="247.68310546875" height="23" rx="4" fill="#F5F8FA" stroke="none" stroke-width="1.8"/>
+<text x="306.0" y="1248" text-anchor="middle" font-weight="700" font-size="17.7" fill="#8D450F">«Спеку подтверждаю»</text>
+<rect x="53" y="1276" width="1094" height="43" rx="9" fill="#E7F6F0" stroke="none" stroke-width="1.8"/>
+<text x="600.0" y="1304" text-anchor="middle" font-weight="700" font-size="19.2" fill="#006453">EXEC    /    Общая исходная версия R0. Участки А и Б можно менять независимо.</text>
+<polyline points="450,1364 746,1364" fill="none" stroke="#006453" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="746,1364 735.00,1358.28 735.00,1369.72" fill="#006453"/>
+<circle cx="450" cy="1364" r="4.1" fill="#006453"/>
+<rect x="489.524951171875" y="1336" width="216.95009765625" height="23" rx="4" fill="#F5F8FA" stroke="none" stroke-width="1.8"/>
+<text x="598.0" y="1354" text-anchor="middle" font-weight="700" font-size="17.7" fill="#006453">UI-03 · 1   Правки UI</text>
+<polyline points="450,1409 1038,1409" fill="none" stroke="#145993" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1038,1409 1027.00,1403.28 1027.00,1414.72" fill="#145993"/>
+<circle cx="450" cy="1409" r="4.1" fill="#145993"/>
+<rect x="600.04716796875" y="1381" width="287.9056640625" height="23" rx="4" fill="#F5F8FA" stroke="none" stroke-width="1.8"/>
+<text x="744.0" y="1399" text-anchor="middle" font-weight="700" font-size="17.7" fill="#145993">API-04 · 1   Реализация API</text>
+<polyline points="746,1454 450,1454" fill="none" stroke="#006453" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6"/>
+<polygon points="450,1454 461.00,1459.72 461.00,1448.28" fill="#006453"/>
+<circle cx="746" cy="1454" r="4.1" fill="#006453"/>
+<rect x="494.4641845703125" y="1426" width="207.071630859375" height="23" rx="4" fill="#F5F8FA" stroke="none" stroke-width="1.8"/>
+<text x="598.0" y="1444" text-anchor="middle" font-weight="700" font-size="17.7" fill="#006453">UI-03 · 1   Версия А</text>
+<polyline points="1038,1499 450,1499" fill="none" stroke="#145993" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6"/>
+<polygon points="450,1499 461.00,1504.72 461.00,1493.28" fill="#145993"/>
+<circle cx="1038" cy="1499" r="4.1" fill="#145993"/>
+<rect x="562.495166015625" y="1471" width="363.00966796875" height="23" rx="4" fill="#F5F8FA" stroke="none" stroke-width="1.8"/>
+<text x="744.0" y="1489" text-anchor="middle" font-weight="700" font-size="17.7" fill="#145993">API-04 · 1   Версия Б и результаты</text>
+<rect x="53" y="1516" width="1094" height="43" rx="9" fill="#E3ECF4" stroke="none" stroke-width="1.8"/>
+<text x="600.0" y="1544" text-anchor="middle" font-weight="700" font-size="19.2" fill="#132E45">Координатор сводит изменения в R1. Обе проверки идут на этой версии.</text>
+<polyline points="450,1602 746,1602" fill="none" stroke="#006453" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="746,1602 735.00,1596.28 735.00,1607.72" fill="#006453"/>
+<circle cx="450" cy="1602" r="4.1" fill="#006453"/>
+<rect x="462.318115234375" y="1574" width="271.36376953125" height="23" rx="4" fill="#F5F8FA" stroke="none" stroke-width="1.8"/>
+<text x="598.0" y="1592" text-anchor="middle" font-weight="700" font-size="17.7" fill="#006453">QA-05 · 1   Проверить API</text>
+<polyline points="450,1647 1038,1647" fill="none" stroke="#145993" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1038,1647 1027.00,1641.28 1027.00,1652.72" fill="#145993"/>
+<circle cx="450" cy="1647" r="4.1" fill="#145993"/>
+<rect x="532.18564453125" y="1619" width="423.6287109375" height="23" rx="4" fill="#F5F8FA" stroke="none" stroke-width="1.8"/>
+<text x="744.0" y="1637" text-anchor="middle" font-weight="700" font-size="17.7" fill="#145993">QA-06 · 1   Проверить интерфейс и стык</text>
+<polyline points="746,1692 450,1692" fill="none" stroke="#006453" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6"/>
+<polygon points="450,1692 461.00,1697.72 461.00,1686.28" fill="#006453"/>
+<circle cx="746" cy="1692" r="4.1" fill="#006453"/>
+<rect x="462.55146484374995" y="1664" width="270.89707031250003" height="23" rx="4" fill="#F5F8FA" stroke="none" stroke-width="1.8"/>
+<text x="598.0" y="1682" text-anchor="middle" font-weight="700" font-size="17.7" fill="#006453">QA-05 · 1   Ревью и тесты</text>
+<polyline points="1038,1737 450,1737" fill="none" stroke="#145993" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6"/>
+<polygon points="450,1737 461.00,1742.72 461.00,1731.28" fill="#145993"/>
+<circle cx="1038" cy="1737" r="4.1" fill="#145993"/>
+<rect x="500.7655517578125" y="1709" width="486.468896484375" height="23" rx="4" fill="#F5F8FA" stroke="none" stroke-width="1.8"/>
+<text x="744.0" y="1727" text-anchor="middle" font-weight="700" font-size="17.7" fill="#145993">QA-06 · 1   Ревью и тесты интерфейса и стыка</text>
+<polyline points="450,1784 162,1784" fill="none" stroke="#132E45" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6"/>
+<polygon points="162,1784 173.00,1789.72 173.00,1778.28" fill="#132E45"/>
+<circle cx="450" cy="1784" r="4.1" fill="#132E45"/>
+<rect x="167.59138183593748" y="1756" width="276.81723632812503" height="23" rx="4" fill="#F5F8FA" stroke="none" stroke-width="1.8"/>
+<text x="306.0" y="1774" text-anchor="middle" font-weight="700" font-size="17.7" fill="#132E45">При PASS — итог и факты</text>
+<rect x="53" y="1814" width="1094" height="88" rx="14" fill="#FFFFFF" stroke="#C2D2DF" stroke-width="1.8"/>
+<text x="600" y="1846" text-anchor="middle" font-weight="700" font-size="20.3" fill="#132E45">Если исправление создало версию R2, координатор возвращает её на проверку.</text>
+<text x="600" y="1876" text-anchor="middle" font-weight="400" font-size="18.9" fill="#2D495F">Нужны повторное ревью, затронутые тесты и проверка стыков. До этого критерий остаётся открытым.</text>
+<text x="54" y="1950" text-anchor="start" font-weight="700" font-size="26.8" fill="#132E45">03    Если ответ задержался или исполнитель сменился</text>
+<text x="55" y="1982" text-anchor="start" font-weight="400" font-size="19.2" fill="#2D495F">Координатор сверяет журнал до повторной отправки. Тот же ID связывает попытки одного поручения.</text>
+<rect x="53" y="2009" width="1094" height="57" rx="14" fill="#132E45" stroke="none" stroke-width="1.8"/>
+<text x="600" y="2045" text-anchor="middle" font-weight="700" font-size="22.5" fill="#FFFFFF">Что известно о поручении UI-03, попытка 1?</text>
+<polyline points="600,2066 600,2086" fill="none" stroke="#607C91" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="224,2086 976,2086" fill="none" stroke="#607C91" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="224,2086 224,2105" fill="none" stroke="#607C91" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="224,2105 229.72,2094.00 218.28,2094.00" fill="#607C91"/>
+<polyline points="600,2086 600,2105" fill="none" stroke="#607C91" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="600,2105 605.72,2094.00 594.28,2094.00" fill="#607C91"/>
+<polyline points="976,2086 976,2105" fill="none" stroke="#607C91" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="976,2105 981.72,2094.00 970.28,2094.00" fill="#607C91"/>
+<circle cx="600" cy="2086" r="4" fill="#607C91"/>
+<rect x="53.0" y="2106" width="342" height="146" rx="14" fill="#FFF3DA" stroke="#D8A05B" stroke-width="1.8"/>
+<text x="224" y="2137" text-anchor="middle" font-weight="700" font-size="19.2" fill="#8D450F">Статус неизвестен</text>
+<text x="224" y="2165" text-anchor="middle" font-weight="400" font-size="17.15" fill="#2D495F">Сверить доставку и возвраты.</text>
+<text x="224" y="2187" text-anchor="middle" font-weight="400" font-size="17.15" fill="#2D495F">Не запускать задачу повторно</text>
+<text x="224" y="2209" text-anchor="middle" font-weight="400" font-size="17.15" fill="#2D495F">вслепую. Если статус неясен,</text>
+<text x="224" y="2231" text-anchor="middle" font-weight="400" font-size="17.15" fill="#2D495F">сообщить о блокировке.</text>
+<rect x="429.0" y="2106" width="342" height="146" rx="14" fill="#EAF3FC" stroke="#85B3DC" stroke-width="1.8"/>
+<text x="600" y="2137" text-anchor="middle" font-weight="700" font-size="19.2" fill="#145993">Точно не доставлено</text>
+<text x="600" y="2165" text-anchor="middle" font-weight="400" font-size="17.15" fill="#2D495F">При повторной доставке</text>
+<text x="600" y="2187" text-anchor="middle" font-weight="400" font-size="17.15" fill="#2D495F">того же сообщения сохранить</text>
+<text x="600" y="2209" text-anchor="middle" font-weight="400" font-size="17.15" fill="#2D495F">ID и попытку. В журнале</text>
+<text x="600" y="2231" text-anchor="middle" font-weight="400" font-size="17.15" fill="#2D495F">останется UI-03 · 1.</text>
+<rect x="805.0" y="2106" width="342" height="146" rx="14" fill="#E7F6F0" stroke="#70BEAB" stroke-width="1.8"/>
+<text x="976" y="2137" text-anchor="middle" font-weight="700" font-size="19.2" fill="#006453">Назначена замена</text>
+<text x="976" y="2165" text-anchor="middle" font-weight="400" font-size="17.15" fill="#2D495F">Сверить сделанное, освободить</text>
+<text x="976" y="2187" text-anchor="middle" font-weight="400" font-size="17.15" fill="#2D495F">участок и согласовать замену.</text>
+<text x="976" y="2209" text-anchor="middle" font-weight="400" font-size="17.15" fill="#2D495F">Оставить ID, увеличить номер</text>
+<text x="976" y="2231" text-anchor="middle" font-weight="400" font-size="17.15" fill="#2D495F">попытки до UI-03 · 2.</text>
+<text x="600" y="2283" text-anchor="middle" font-weight="700" font-size="18.5" fill="#132E45">Поздний ответ по попытке 1 остаётся в её истории. Он не закрывает попытку 2.</text>
+<circle cx="177.6705322265625" cy="2305.5" r="10" fill="#603C99"/>
+<polyline points="172.6705322265625,2305.5 182.6705322265625,2305.5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="177.6705322265625,2300.5 177.6705322265625,2310.5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text textLength="836.7" lengthAdjust="spacingAndGlyphs" x="195.6705322265625" y="2312" text-anchor="start" font-weight="700" font-size="17.9" fill="#603C99">Если повтор не даёт новых данных, проверить другую гипотезу в согласованных границах.</text>
+<polyline points="52,2330 1148,2330" fill="none" stroke="#C2D2DF" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="53" y="2358" text-anchor="start" font-weight="700" font-size="15.5" fill="#435F72">Agents.md    /    Правила работы с агентами</text>
+<text x="1147" y="2358" text-anchor="end" font-weight="700" font-size="15.5" fill="#435F72">Решения и проверки</text>
+</svg>

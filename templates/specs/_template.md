@@ -78,9 +78,11 @@ Outcome contract:
 ### 6.5 Decision Ledger
 Фиксировать решения, которые агент принимает сам, уже разрешённый scope и существенные решения, которые должен принять пользователь по collaboration owner. Если есть `Needs user before EXEC = Да`, не запрашивать approval как готовую spec; вместо этого задать точный вопрос. Редакционная конкретизация после exact approval в том же результате и риске не сбрасывает EXEC; существенное изменение проходит gate по quest-mode.
 
-| Decision | Owner | Default / chosen option | Confidence | Risk if assumed | Needs user before EXEC |
-| --- | --- | --- | ---: | --- | --- |
-| ... | agent/user | ... | 0.0-1.0 | ... | Да/Нет |
+Для существенного решения указать проверяемое основание по правилам `collaboration-baseline`.
+
+| Decision | Owner | Источник и основание | Default / chosen option | Confidence | Risk if assumed | Needs user before EXEC |
+| --- | --- | --- | --- | ---: | --- | --- |
+| ... | agent/user | ... | ... | 0.0-1.0 | ... | Да/Нет |
 
 ### 6.6 Runtime / Config / Data Contract Matrix
 Для backend, bot, CI, deploy, config, storage, API и integration задач зафиксировать source of truth и проверку. Если не применимо, указать причину.
@@ -126,9 +128,11 @@ Definition of Done / критерии готовности описывают, �
 ### Acceptance-to-Test Matrix
 Каждый значимый acceptance criterion должен иметь test/check/evidence или явную причину, почему проверка невозможна. Причина и next-best evidence не закрывают невыполненное обязательное условие; готовность определяет review owner.
 
-| Acceptance criterion | Automated test | Manual / visual / log check | Evidence artifact | If not tested, why |
-| --- | --- | --- | --- | --- |
-| ... | ... | ... | ... | ... |
+В плане указать ID критерия, ожидание и способ проверки. Для STORM указать связь с историей по `storm-product-development`. На SPEC поля факта, версии и доказательства оставить пустыми, если проверки ещё не выполнялись. После проверки заполнить их по разделу «От критерия к решению» в `review-loops`. Несколько проверок можно связать общим ID с одним выводом по критерию.
+
+| ID и критерий | Ожидаемый результат и основание | Автотест | Ручная, визуальная проверка или лог | Факт | Версия | Доказательство | Статус критерия | Причина пропуска |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| ... | ... | ... | ... | | | | Не проверен | ... |
 
 ## 12. Риски и edge cases
 - возможные проблемы
